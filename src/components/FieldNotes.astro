@@ -13,7 +13,7 @@ const { items } = Astro.props;
   <div class="container field-head">
     <div>
       <p class="label eyebrow" data-reveal>03 — Field notes</p>
-      <h2 id="field-title" class="field-title display" data-split>Between the work.</h2>
+      <h2 id="field-title" class="field-title display-serif" data-split>Between the work.</h2>
     </div>
     <p class="field-note" data-reveal data-reveal-delay="100">
       Photographs from walks, site visits and the long way home. A running index of things worth
@@ -67,8 +67,8 @@ const { items } = Astro.props;
     overflow: hidden;
     border-top: 1px solid var(--line);
     background:
-      radial-gradient(ellipse 55% 50% at 12% 80%, color-mix(in srgb, var(--color-deep) 24%, transparent), transparent 70%),
-      var(--color-abyss);
+      radial-gradient(ellipse 55% 50% at 12% 80%, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 70%),
+      var(--color-ink);
   }
 
   .field-head {
@@ -82,14 +82,14 @@ const { items } = Astro.props;
   .field-title {
     margin-top: 0.9rem;
     font-size: clamp(2.4rem, 5.6vw, 5.2rem);
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .field-note {
     max-width: 30ch;
     font-size: 0.9rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-sage) 58%, transparent);
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
     padding-bottom: 0.4rem;
   }
 
@@ -121,9 +121,10 @@ const { items } = Astro.props;
     top: 0.9rem;
     left: 0.9rem;
     z-index: 2;
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    color: var(--color-mist);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--color-bone);
     mix-blend-mode: difference;
   }
 
@@ -133,20 +134,21 @@ const { items } = Astro.props;
     justify-content: space-between;
     gap: 1rem;
     margin-top: 0.7rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
   }
 
   .field-caption-title {
-    color: var(--color-mist);
-    font-size: 0.9rem;
+    color: var(--color-bone);
+    font-size: 0.84rem;
   }
 
   .field-caption-meta {
-    color: color-mix(in srgb, var(--color-sage) 48%, transparent);
-    font-size: 0.64rem;
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+    font-size: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     white-space: nowrap;
   }
 
@@ -162,7 +164,7 @@ const { items } = Astro.props;
 
   .field-end-title {
     font-size: clamp(2.4rem, 4.4vw, 4rem);
-    color: var(--color-jade-bright);
+    color: var(--color-teal-bright);
     text-align: center;
     line-height: 0.9;
   }
@@ -176,17 +178,19 @@ const { items } = Astro.props;
   }
 
   .field-hint {
-    font-size: 0.64rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
   }
 
   .field-link {
-    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-sage) 72%, transparent);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   @media (max-width: 899px) {

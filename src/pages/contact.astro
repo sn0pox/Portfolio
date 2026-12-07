@@ -21,7 +21,7 @@ const details = [
       <p class="label eyebrow" data-reveal>Contact — {new Date().getFullYear()}</p>
       <h1 class="contact-title display" data-split>Let’s make something that moves.</h1>
       <a
-        class="contact-email display"
+        class="contact-email display-serif"
         href={`mailto:${site.email}`}
         data-cursor="Email"
         data-reveal
@@ -97,22 +97,23 @@ const details = [
     margin-top: 1.2rem;
     max-width: 16ch;
     font-size: clamp(3rem, 9vw, 9rem);
-    line-height: 0.86;
-    color: var(--color-mist);
+    line-height: 0.98;
+    color: var(--color-bone);
   }
 
   .contact-email {
     display: inline-block;
     margin-top: clamp(1.8rem, 4vw, 3rem);
-    font-size: clamp(1.7rem, 5.4vw, 4.8rem);
-    line-height: 0.95;
-    color: var(--color-jade-bright);
+    font-size: clamp(1.6rem, 5vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-amber);
     overflow-wrap: anywhere;
     transition: color 0.5s var(--ease-out);
   }
 
   .contact-email:hover {
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .contact-note {
@@ -120,7 +121,7 @@ const details = [
     max-width: 46ch;
     font-size: var(--step-0);
     line-height: 1.65;
-    color: color-mix(in srgb, var(--color-sage) 66%, transparent);
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   .contact-grid {
@@ -150,16 +151,17 @@ const details = [
     gap: 0.9rem;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: color-mix(in srgb, var(--color-sage) 80%, transparent);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
     padding-bottom: 0.8rem;
     border-bottom: 1px solid var(--line);
   }
 
   .contact-list li::before {
     content: "0" counter(details);
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
-    color: var(--color-jade-bright);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--color-amber);
     padding-top: 0.25rem;
   }
 
@@ -181,38 +183,39 @@ const details = [
     gap: 1rem;
     padding-block: 0.7rem;
     font-size: 0.95rem;
-    color: color-mix(in srgb, var(--color-sage) 86%, transparent);
+    color: color-mix(in srgb, var(--color-text) 86%, transparent);
     transition: color 0.35s var(--ease-out);
   }
 
   .contact-socials a:hover {
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .handle {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
   }
 
   .contact-text {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   .contact-text--accent {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--color-jade-bright);
-    font-size: 0.8rem;
+    color: var(--color-amber);
+    font-size: 0.76rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
 
   .contact-text--muted {
-    color: color-mix(in srgb, var(--color-sage) 52%, transparent);
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
     max-width: 28ch;
   }
 
@@ -220,7 +223,7 @@ const details = [
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
-    background: var(--color-jade-bright);
+    background: var(--color-amber);
   }
 
   .contact-foot {
@@ -233,7 +236,7 @@ const details = [
     max-width: 58ch;
     font-size: 0.82rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-sage) 44%, transparent);
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
   }
 
   @media (max-width: 860px) {

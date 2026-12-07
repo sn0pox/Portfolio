@@ -105,14 +105,21 @@ Tokens are defined once in `src/styles/global.css`:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--color-abyss` | `#092328` | Page background |
-| `--color-deep` | `#12544F` | Depth, gradients |
-| `--color-jade` | `#2A835F` | Primary accent |
-| `--color-jade-bright` | `#5FAE8A` | Links, focus rings, highlights |
-| `--color-sage` | `#8BBB92` | Body text |
-| `--color-mist` | `#E8EEE5` | Headings, high-contrast text |
+| `--color-ink` | `#0E1E22` | Footer, deep panels, text on amber |
+| `--color-slate` | `#224248` | Page background |
+| `--color-slate-2` | `#325E6A` | Capabilities panel, depth |
+| `--color-teal` | `#44A1A4` | Accent, large text, links |
+| `--color-teal-bright` | `#6FC3C4` | Links and highlights on ink |
+| `--color-amber` | `#FF9A00` | The single warm moment (CTA, focus) |
+| `--color-bone` | `#F2EFE6` | Headings, paper section |
+| `--color-text` | `#C3D5D5` | Body text |
+| `--color-muted` | `#9DBBBE` | Secondary text |
 
-Typography uses Mea Culpa for display and Ovo for body text. Both are weight 400 only;
+Legacy names (`--color-abyss`, `--color-jade`, `--color-sage`, `--color-mist`) are aliased to the
+new palette so older components keep working; prefer the semantic names in new work.
+
+Typography uses Mea Culpa for display and page titles, Ovo for body and section headings, and IBM
+Plex Mono for labels, numerals, nav and captions. All display faces are weight 400 only;
 `font-synthesis: none` prevents the browser from faking bold.
 
 ## The hero blob

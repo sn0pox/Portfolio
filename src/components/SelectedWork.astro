@@ -14,7 +14,7 @@ const { projects } = Astro.props;
     <div class="work-head">
       <div>
         <p class="label eyebrow" data-reveal>02 — Selected work</p>
-        <h2 class="work-title display" data-split>Recent things, built well.</h2>
+        <h2 class="work-title display-serif" data-split>Recent things, built well.</h2>
       </div>
 
       <a class="work-link link-line" href="/work" data-cursor="Index">
@@ -44,17 +44,18 @@ const { projects } = Astro.props;
   .work-title {
     margin-top: 1.2rem;
     font-size: clamp(2.8rem, 7vw, 6.5rem);
-    color: var(--color-mist);
+    color: var(--color-bone);
     max-width: 12ch;
   }
 
   .work-link {
     flex: none;
     padding-bottom: 0.35rem;
-    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--color-mist);
+    letter-spacing: 0.14em;
+    color: var(--color-bone);
   }
 
   .work-grid {

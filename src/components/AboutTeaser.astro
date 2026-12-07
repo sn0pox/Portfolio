@@ -24,7 +24,7 @@ const { about, site } = Astro.props;
 
     <div class="about-body">
       <p class="label eyebrow" data-reveal>05 — About</p>
-      <h2 class="about-title display" data-split>{about.headline}</h2>
+      <h2 class="about-title display-serif" data-split>{about.headline}</h2>
       <p class="about-copy" data-reveal data-reveal-delay="140">{about.intro}</p>
 
       <div class="about-meta" data-reveal data-reveal-delay="220">
@@ -70,7 +70,7 @@ const { about, site } = Astro.props;
   .about-title {
     margin-top: 1rem;
     font-size: clamp(2.4rem, 5.4vw, 5rem);
-    color: var(--color-mist);
+    color: var(--color-bone);
     max-width: 13ch;
   }
 
@@ -79,7 +79,7 @@ const { about, site } = Astro.props;
     max-width: 44ch;
     font-size: var(--step-1);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
   }
 
   .about-meta {
@@ -97,16 +97,17 @@ const { about, site } = Astro.props;
   }
 
   .about-meta-label {
-    font-size: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-sage) 45%, transparent);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   .about-meta-value {
     font-size: 0.88rem;
     line-height: 1.45;
-    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
   }
 
   .about-btn {

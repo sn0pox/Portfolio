@@ -264,6 +264,62 @@ function initGallery() {
   cleanups.push(() => mm.revert());
 }
 
+function initParallax() {
+  if (reduceMotion() || coarsePointer()) return;
+
+  const media = Array.from(
+    document.querySelectorAll<HTMLElement>('.case-cover img, .case-figure-media img'),
+  );
+
+  media.forEach((image) => {
+    const frame = image.closest<HTMLElement>('.duotone');
+    if (!frame) return;
+
+    gsap.fromTo(
+      image,
+      { yPercent: -4, scale: 1.1 },
+      {
+        yPercent: 4,
+        scale: 1.1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: frame,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      },
+    );
+  });
+}
+
+function initPinnedQuote() {
+  if (reduceMotion() || coarsePointer()) return;
+
+  const quote = document.querySelector<HTMLElement>('.about-quote');
+  const text = quote?.querySelector<HTMLElement>('.about-quote-text');
+  if (!quote || !text) return;
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 900px)', () => {
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: quote,
+          start: 'top 15%',
+          end: '+=35%',
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+        },
+      })
+      .fromTo(text, { scale: 0.95, opacity: 0.7 }, { scale: 1, opacity: 1, ease: 'none' });
+  });
+
+  cleanups.push(() => mm.revert());
+}
+
 function initFilters() {
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
@@ -372,6 +428,8 @@ function boot() {
   initMagnetic();
   initCursor();
   initGallery();
+  initParallax();
+  initPinnedQuote();
   initFilters();
   initTime();
   initAnchors();

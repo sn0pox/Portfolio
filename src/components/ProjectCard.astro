@@ -34,7 +34,7 @@ const number = String(index + 1).padStart(2, '0');
   </div>
 
   <div class="project-meta">
-    <h3 class="project-title display">{project.title}</h3>
+    <h3 class="project-title display-serif">{project.title}</h3>
     <span class="project-year">{project.year}</span>
   </div>
 
@@ -61,9 +61,10 @@ const number = String(index + 1).padStart(2, '0');
     top: 1rem;
     left: 1rem;
     z-index: 2;
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    color: var(--color-mist);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    color: var(--color-bone);
     mix-blend-mode: difference;
   }
 
@@ -113,9 +114,10 @@ const number = String(index + 1).padStart(2, '0');
   }
 
   .project-year {
-    font-size: 0.74rem;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-sage) 58%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
     flex: none;
   }
 
@@ -137,11 +139,12 @@ const number = String(index + 1).padStart(2, '0');
     flex: none;
     max-width: 12ch;
     text-align: right;
-    font-size: 0.64rem;
-    line-height: 1.6;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    line-height: 1.7;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   @media (max-width: 640px) {

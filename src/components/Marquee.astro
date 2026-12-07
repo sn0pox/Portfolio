@@ -31,7 +31,7 @@ const phrases = [
     position: relative;
     overflow: hidden;
     border-block: 1px solid var(--line);
-    background: color-mix(in srgb, var(--color-deep) 18%, transparent);
+    background: color-mix(in srgb, var(--color-slate-2) 26%, transparent);
     padding-block: 0.95rem;
   }
 
@@ -49,16 +49,17 @@ const phrases = [
   }
 
   .marquee-word {
-    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+    letter-spacing: 0.18em;
+    color: color-mix(in srgb, var(--color-text) 72%, transparent);
     white-space: nowrap;
   }
 
   .marquee-star {
-    color: var(--color-jade);
-    font-size: 0.7rem;
+    color: var(--color-amber);
+    font-size: 0.6rem;
   }
 
   @keyframes marquee {

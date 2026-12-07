@@ -147,7 +147,7 @@ const next = projects[(position + 1) % projects.length];
 
 <style>
   .case {
-    --case-bg: var(--color-deep);
+    --case-bg: var(--color-slate-2);
   }
 
   .case-head {
@@ -158,15 +158,16 @@ const next = projects[(position + 1) % projects.length];
   .back {
     display: inline-block;
     margin-bottom: clamp(2rem, 5vw, 4rem);
-    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-sage) 60%, transparent);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
     transition: color 0.35s var(--ease-out);
   }
 
   .back:hover {
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .case-eyebrow {
@@ -175,8 +176,8 @@ const next = projects[(position + 1) % projects.length];
 
   .case-title {
     font-size: clamp(4rem, 15vw, 15rem);
-    line-height: 0.8;
-    color: var(--color-mist);
+    line-height: 0.98;
+    color: var(--color-bone);
   }
 
   .case-summary {
@@ -184,7 +185,7 @@ const next = projects[(position + 1) % projects.length];
     max-width: 46ch;
     font-size: var(--step-1);
     line-height: 1.5;
-    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
   }
 
   .case-meta {
@@ -197,17 +198,18 @@ const next = projects[(position + 1) % projects.length];
   }
 
   .case-meta dt {
-    font-size: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-sage) 45%, transparent);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
     margin-bottom: 0.35rem;
   }
 
   .case-meta dd {
     margin: 0;
     font-size: 0.9rem;
-    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
   }
 
   .case-cover {
@@ -223,7 +225,7 @@ const next = projects[(position + 1) % projects.length];
     max-width: 24ch;
     font-size: clamp(1.6rem, 3.4vw, 2.9rem);
     line-height: 1.28;
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .case-sections {
@@ -254,7 +256,7 @@ const next = projects[(position + 1) % projects.length];
   .case-section-body p {
     font-size: var(--step-0);
     line-height: 1.75;
-    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
   }
 
   .case-media {
@@ -270,10 +272,11 @@ const next = projects[(position + 1) % projects.length];
 
   .case-caption {
     margin-top: 0.7rem;
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-sage) 50%, transparent);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
   }
 
   .case-foot {
@@ -295,12 +298,13 @@ const next = projects[(position + 1) % projects.length];
 
   .chip-list li {
     padding: 0.38rem 0.75rem;
-    border: 1px solid color-mix(in srgb, var(--color-sage) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent);
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+    letter-spacing: 0.1em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   .credit-list {
@@ -318,16 +322,17 @@ const next = projects[(position + 1) % projects.length];
   }
 
   .credit dt {
-    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: color-mix(in srgb, var(--color-sage) 45%, transparent);
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
   }
 
   .credit dd {
     margin: 0;
     font-size: 0.88rem;
-    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
     text-align: right;
   }
 
@@ -361,18 +366,18 @@ const next = projects[(position + 1) % projects.length];
 
   .next-title {
     font-size: clamp(3.4rem, 12vw, 12rem);
-    line-height: 0.82;
-    color: var(--color-mist);
+    line-height: 0.98;
+    color: var(--color-bone);
     transition: color 0.5s var(--ease-out);
   }
 
   .next:hover .next-title {
-    color: var(--color-jade-bright);
+    color: var(--color-amber);
   }
 
   .next-arrow {
     font-size: 1.4rem;
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   @media (max-width: 760px) {

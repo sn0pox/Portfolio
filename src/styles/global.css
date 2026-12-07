@@ -1,17 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-abyss: #092328;
-  --color-deep: #12544f;
-  --color-jade: #2a835f;
-  --color-jade-bright: #5fae8a;
-  --color-sage: #8bbb92;
-  --color-mist: #e8eee5;
+  --color-ink: #0e1e22;
+  --color-slate: #224248;
+  --color-slate-2: #325e6a;
+  --color-teal: #44a1a4;
+  --color-teal-bright: #6fc3c4;
+  --color-teal-ink: #1f5f63;
+  --color-amber: #ff9a00;
+  --color-amber-soft: #ffc46b;
+  --color-amber-ink: #8a4b00;
+  --color-bone: #f2efe6;
+  --color-text: #c3d5d5;
+  --color-muted: #9dbbbe;
   --font-display: "Mea Culpa", "Segoe Script", cursive;
   --font-serif: "Ovo", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
+  /* Legacy aliases kept so existing components inherit the new palette. */
+  --color-abyss: var(--color-slate);
+  --color-deep: var(--color-slate-2);
+  --color-jade: var(--color-teal);
+  --color-jade-bright: var(--color-teal-bright);
+  --color-sage: var(--color-text);
+  --color-mist: var(--color-bone);
+
   --step--1: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
   --step-0: clamp(0.98rem, 0.94rem + 0.2vw, 1.1rem);
   --step-1: clamp(1.2rem, 1.08rem + 0.55vw, 1.5rem);
@@ -23,7 +38,7 @@
   --nav-h: 4.25rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --line: color-mix(in srgb, var(--color-sage) 20%, transparent);
+  --line: color-mix(in srgb, var(--color-text) 18%, transparent);
   color-scheme: dark;
 }
 
@@ -96,8 +111,8 @@ button {
 }
 
 ::selection {
-  background: var(--color-jade);
-  color: var(--color-mist);
+  background: var(--color-amber);
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -110,16 +125,24 @@ button {
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 0.84;
+  line-height: 0.98;
   letter-spacing: 0.005em;
 }
 
-.label {
+.display-serif {
   font-family: var(--font-serif);
-  font-size: var(--step--1);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: color-mix(in srgb, var(--color-sage) 72%, transparent);
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
 }
 
 .container {
@@ -159,11 +182,12 @@ button {
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-sage) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
   border-radius: 999px;
-  font-size: var(--step--1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   transition:
     background-color 0.45s var(--ease-out),
     color 0.45s var(--ease-out),
@@ -171,21 +195,21 @@ button {
 }
 
 .btn:hover {
-  background: var(--color-mist);
-  border-color: var(--color-mist);
-  color: var(--color-abyss);
+  background: var(--color-bone);
+  border-color: var(--color-bone);
+  color: var(--color-ink);
 }
 
 .btn--solid {
-  background: var(--color-jade);
-  border-color: var(--color-jade);
-  color: var(--color-mist);
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-ink);
 }
 
 .btn--solid:hover {
-  background: var(--color-jade-bright);
-  border-color: var(--color-jade-bright);
-  color: var(--color-abyss);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bone);
 }
 
 .link-line {
@@ -200,7 +224,7 @@ button {
   bottom: -0.2em;
   width: 100%;
   height: 1px;
-  background: currentColor;
+  background: var(--color-amber);
   transform: scaleX(1);
   transform-origin: right;
   transition: transform 0.55s var(--ease-out);
@@ -236,7 +260,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 84, 79, 0.18), rgba(9, 35, 40, 0.42));
+  background: linear-gradient(180deg, rgba(34, 66, 72, 0.2), rgba(14, 30, 34, 0.46));
   pointer-events: none;
   transition: opacity 0.8s var(--ease-out);
 }
@@ -264,15 +288,16 @@ a:hover .duotone::after,
   opacity: 1;
   transform: none;
   transition:
-    opacity 1s var(--ease-out),
-    transform 1.1s var(--ease-out);
+    opacity 1.15s var(--ease-out),
+    transform 1.25s var(--ease-out);
 }
 
 .js .split-word {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.06em;
+  padding-block: 0.3em;
+  margin-block: -0.3em;
 }
 
 .js .split-word > span {
@@ -370,14 +395,14 @@ html.lenis body {
 }
 
 .mist {
-  background: var(--color-mist);
-  color: var(--color-abyss);
+  background: var(--color-bone);
+  color: var(--color-slate);
 }
 
 .mist .label {
-  color: color-mix(in srgb, var(--color-abyss) 62%, transparent);
+  color: color-mix(in srgb, var(--color-ink) 62%, transparent);
 }
 
 .mist .eyebrow::before {
-  background: var(--color-jade);
+  background: var(--color-teal-ink);
 }

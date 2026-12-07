@@ -137,16 +137,16 @@ void main() {
   vec3 lightDir = normalize(vec3(-0.45, 0.85, 0.7));
   float diffuse = clamp(dot(normal, lightDir), 0.0, 1.0);
   base += uColorJade * pow(diffuse, 1.7) * 0.55;
-  base += uColorRim * smoothstep(0.45, 0.9, vNoise) * 0.1;
+  base += uColorRim * smoothstep(0.5, 0.92, vNoise) * 0.16;
 
   vec3 halfDir = normalize(lightDir + view);
   float specular = pow(clamp(dot(normal, halfDir), 0.0, 1.0), 26.0);
-  base += uColorRim * specular * 0.45;
+  base += uColorRim * specular * 0.38;
 
   float sheen = pow(1.0 - abs(dot(normal, view)), 4.0);
   base += uColorRim * sheen * 0.1;
 
-  vec3 color = mix(base, uColorRim, fresnel * 0.85);
+  vec3 color = mix(base, uColorRim, fresnel * 0.72);
 
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
@@ -175,9 +175,9 @@ export function mountBlob(container: HTMLElement, options: BlobOptions = {}): ()
     uTime: { value: 0 },
     uPointer: { value: new THREE.Vector2(0, 0) },
     uScroll: { value: 0 },
-    uColorDeep: { value: new THREE.Color('#05181c') },
-    uColorJade: { value: new THREE.Color('#0d423f') },
-    uColorRim: { value: new THREE.Color('#74c3a0') },
+    uColorDeep: { value: new THREE.Color('#08191b') },
+    uColorJade: { value: new THREE.Color('#2b7f83') },
+    uColorRim: { value: new THREE.Color('#ff9a00') },
   };
 
   const geometry = new THREE.IcosahedronGeometry(1.32, 32);
@@ -193,7 +193,7 @@ export function mountBlob(container: HTMLElement, options: BlobOptions = {}): ()
   scene.add(group);
 
   const haloUniforms = {
-    uColor: { value: new THREE.Color('#5fae8a') },
+    uColor: { value: new THREE.Color('#ff9a00') },
   };
 
   const haloGeometry = new THREE.IcosahedronGeometry(1.46, 3);

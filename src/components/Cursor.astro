@@ -31,7 +31,7 @@
   .cursor__dot {
     width: 6px;
     height: 6px;
-    background: var(--color-mist);
+    background: var(--color-amber);
     transform: translate3d(-50%, -50%, 0);
   }
 
@@ -40,7 +40,7 @@
     place-items: center;
     width: 38px;
     height: 38px;
-    border: 1px solid color-mix(in srgb, var(--color-sage) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-amber) 55%, transparent);
     transition:
       width 0.35s var(--ease-out),
       height 0.35s var(--ease-out),
@@ -49,11 +49,11 @@
   }
 
   .cursor__label {
-    font-family: var(--font-serif);
-    font-size: 0.58rem;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-abyss);
+    letter-spacing: 0.12em;
+    color: var(--color-ink);
     opacity: 0;
     transform: scale(0.8);
     transition:
@@ -64,8 +64,8 @@
   .cursor.is-hover .cursor__ring {
     width: 76px;
     height: 76px;
-    background: var(--color-mist);
-    border-color: var(--color-mist);
+    background: var(--color-amber);
+    border-color: var(--color-amber);
   }
 
   .cursor.is-hover .cursor__label {

@@ -42,6 +42,15 @@ const about = await content.getAbout();
     </div>
   </section>
 
+  <section class="about-quote" aria-label="Working principle">
+    <div class="container about-quote-inner">
+      <blockquote class="about-quote-text display" data-reveal>
+        “Taste is just attention, paid slowly.”
+      </blockquote>
+      <p class="about-quote-note label" data-reveal data-reveal-delay="120">Working principle — 01</p>
+    </div>
+  </section>
+
   <section class="about-stats">
     <div class="container stats-grid">
       {
@@ -59,7 +68,7 @@ const about = await content.getAbout();
     <div class="container">
       <div class="timeline-head">
         <p class="label eyebrow" data-reveal>Path</p>
-        <h2 class="timeline-title display" data-split>A short history.</h2>
+        <h2 class="timeline-title display-serif" data-split>A short history.</h2>
       </div>
 
       <ol class="timeline-list">
@@ -84,7 +93,7 @@ const about = await content.getAbout();
       <div class="toolbelt-head">
         <div>
           <p class="label eyebrow" data-reveal>Toolbelt</p>
-          <h2 class="toolbelt-title display" data-split>What I reach for.</h2>
+          <h2 class="toolbelt-title display-serif" data-split>What I reach for.</h2>
         </div>
         <p class="toolbelt-note" data-reveal data-reveal-delay="100">
           Tools change; taste compounds. These are the ones I know deeply enough to forget about.
@@ -123,8 +132,8 @@ const about = await content.getAbout();
     margin-top: 1.2rem;
     max-width: 14ch;
     font-size: clamp(3.2rem, 10vw, 9.5rem);
-    line-height: 0.84;
-    color: var(--color-mist);
+    line-height: 0.98;
+    color: var(--color-bone);
   }
 
   .about-intro {
@@ -132,7 +141,7 @@ const about = await content.getAbout();
     max-width: 54ch;
     font-size: var(--step-1);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
   }
 
   .about-main {
@@ -162,7 +171,7 @@ const about = await content.getAbout();
   .about-bio p {
     font-size: var(--step-1);
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    color: color-mix(in srgb, var(--color-text) 84%, transparent);
     max-width: 52ch;
   }
 
@@ -170,15 +179,42 @@ const about = await content.getAbout();
     float: left;
     font-family: var(--font-display);
     font-size: 4.4em;
-    line-height: 0.72;
+    line-height: 0.82;
     padding-right: 0.12em;
-    color: var(--color-jade-bright);
+    color: var(--color-teal-bright);
   }
 
   .about-stats {
     padding-block: clamp(3rem, 6vw, 5rem);
     border-block: 1px solid var(--line);
-    background: color-mix(in srgb, var(--color-deep) 18%, transparent);
+    background: color-mix(in srgb, var(--color-slate-2) 30%, transparent);
+  }
+
+  .about-quote {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 50%, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 70%),
+      var(--color-ink);
+  }
+
+  .about-quote-inner {
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.2rem, 3vw, 2rem);
+    text-align: center;
+  }
+
+  .about-quote-text {
+    max-width: 22ch;
+    font-size: clamp(2.6rem, 6.4vw, 6.4rem);
+    line-height: 1.04;
+    color: var(--color-bone);
+    text-wrap: balance;
+  }
+
+  .about-quote-note {
+    color: var(--color-amber);
   }
 
   .stats-grid {
@@ -193,17 +229,19 @@ const about = await content.getAbout();
   }
 
   .stat-value {
-    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    font-family: var(--font-mono);
+    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
     line-height: 1;
-    color: var(--color-jade-bright);
+    color: var(--color-amber);
     font-variant-numeric: tabular-nums;
   }
 
   .stat-label {
-    font-size: 0.64rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-sage) 50%, transparent);
+    letter-spacing: 0.14em;
+    color: var(--color-text);
   }
 
   .timeline-head {
@@ -213,7 +251,7 @@ const about = await content.getAbout();
   .timeline-title {
     margin-top: 0.9rem;
     font-size: clamp(2.6rem, 6vw, 5.4rem);
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .timeline-list {
@@ -235,9 +273,10 @@ const about = await content.getAbout();
   }
 
   .timeline-year {
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    color: var(--color-jade-bright);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--color-amber);
   }
 
   .timeline-body {
@@ -251,20 +290,21 @@ const about = await content.getAbout();
     font-family: var(--font-serif);
     font-weight: 400;
     font-size: var(--step-1);
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .timeline-org {
-    font-size: 0.86rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--color-sage) 55%, transparent);
+    letter-spacing: 0.1em;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
   }
 
   .timeline-note {
     grid-column: 1 / -1;
     font-size: 0.9rem;
-    color: color-mix(in srgb, var(--color-sage) 62%, transparent);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
   }
 
   .toolbelt {
@@ -283,14 +323,14 @@ const about = await content.getAbout();
   .toolbelt-title {
     margin-top: 0.9rem;
     font-size: clamp(2.6rem, 6vw, 5.4rem);
-    color: var(--color-abyss);
+    color: var(--color-ink);
   }
 
   .toolbelt-note {
     max-width: 34ch;
     font-size: 0.94rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-abyss) 70%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
     padding-bottom: 0.5rem;
   }
 

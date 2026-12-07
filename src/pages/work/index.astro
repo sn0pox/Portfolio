@@ -66,8 +66,8 @@ const filters = [
   .page-title {
     margin-top: 1.2rem;
     font-size: clamp(3.4rem, 11vw, 11rem);
-    line-height: 0.82;
-    color: var(--color-mist);
+    line-height: 0.98;
+    color: var(--color-bone);
   }
 
   .page-intro {
@@ -75,7 +75,7 @@ const filters = [
     max-width: 52ch;
     font-size: var(--step-1);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-sage) 80%, transparent);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
   }
 
   .index {
@@ -91,12 +91,13 @@ const filters = [
 
   .filter {
     padding: 0.55rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-sage) 24%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
     border-radius: 999px;
-    font-size: 0.66rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
     transition:
       background-color 0.4s var(--ease-out),
       border-color 0.4s var(--ease-out),
@@ -104,14 +105,14 @@ const filters = [
   }
 
   .filter:hover {
-    border-color: var(--color-sage);
-    color: var(--color-mist);
+    border-color: var(--color-amber);
+    color: var(--color-bone);
   }
 
   .filter.is-active {
-    background: var(--color-mist);
-    border-color: var(--color-mist);
-    color: var(--color-abyss);
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-ink);
   }
 
   .index-grid {

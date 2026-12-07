@@ -82,10 +82,10 @@ const year = new Date().getFullYear();
   .footer {
     position: relative;
     padding-block: clamp(4rem, 8vw, 7rem) 2rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
     background:
-      radial-gradient(ellipse 80% 60% at 50% 120%, color-mix(in srgb, var(--color-deep) 55%, transparent), transparent 70%),
-      var(--color-abyss);
+      radial-gradient(ellipse 70% 55% at 50% 120%, color-mix(in srgb, var(--color-teal) 14%, transparent), transparent 70%),
+      var(--color-ink);
   }
 
   .footer-top {
@@ -99,7 +99,7 @@ const year = new Date().getFullYear();
 
   .footer-name {
     font-size: clamp(3.4rem, 9vw, 8rem);
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .footer-top-meta {
@@ -111,12 +111,12 @@ const year = new Date().getFullYear();
 
   .footer-tagline {
     font-size: var(--step-1);
-    color: var(--color-jade-bright);
+    color: var(--color-teal-bright);
     line-height: 1.3;
   }
 
   .footer-note {
-    color: color-mix(in srgb, var(--color-sage) 66%, transparent);
+    color: color-mix(in srgb, var(--color-text) 66%, transparent);
     font-size: 0.92rem;
     line-height: 1.55;
   }
@@ -129,16 +129,17 @@ const year = new Date().getFullYear();
   }
 
   .footer-heading {
-    font-size: var(--step--1);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--color-mist);
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
     margin-bottom: 1.1rem;
   }
 
   .footer-copy {
     max-width: 26ch;
-    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
     font-size: 0.98rem;
   }
 
@@ -153,7 +154,7 @@ const year = new Date().getFullYear();
   .footer-link {
     position: relative;
     font-size: 0.98rem;
-    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
     transition: color 0.35s var(--ease-out);
     width: fit-content;
   }
@@ -172,7 +173,7 @@ const year = new Date().getFullYear();
   }
 
   .footer-link:hover {
-    color: var(--color-mist);
+    color: var(--color-bone);
   }
 
   .footer-link:hover::after {
@@ -191,8 +192,10 @@ const year = new Date().getFullYear();
     align-items: center;
     gap: 0.5rem;
     margin-top: 1.2rem;
-    font-size: 0.82rem;
-    color: var(--color-jade-bright);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--color-amber);
   }
 
   .footer-availability::after {
@@ -203,7 +206,7 @@ const year = new Date().getFullYear();
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
-    background: var(--color-jade-bright);
+    background: var(--color-amber);
   }
 
   .footer-base {
@@ -212,15 +215,16 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     padding-top: 1.6rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.74rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--color-sage) 55%, transparent);
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
   }
 
   .footer-credit {
-    color: color-mix(in srgb, var(--color-sage) 40%, transparent);
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
   }
 
   @media (max-width: 900px) {

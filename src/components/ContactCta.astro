@@ -18,9 +18,9 @@ const { site } = Astro.props;
       </p>
     </div>
 
-    <h2 class="cta-title display" data-split>Have something in mind?</h2>
+    <h2 class="cta-title display-serif" data-split>Have something in mind?</h2>
 
-    <a class="cta-email display" href={`mailto:${site.email}`} data-cursor="Email">
+    <a class="cta-email display-serif" href={`mailto:${site.email}`} data-cursor="Email">
       {site.email}
     </a>
 
@@ -68,10 +68,20 @@ const { site } = Astro.props;
 
 <style>
   .contact-cta {
+    --line: color-mix(in srgb, var(--color-ink) 22%, transparent);
     position: relative;
     overflow: clip;
     border-top: 1px solid var(--line);
-    background: var(--color-abyss);
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  .contact-cta .label {
+    color: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  }
+
+  .contact-cta .eyebrow::before {
+    background: var(--color-ink);
   }
 
   .cta-head {
@@ -85,38 +95,40 @@ const { site } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-jade-bright);
+    letter-spacing: 0.12em;
+    color: var(--color-ink);
   }
 
   .cta-dot {
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
-    background: var(--color-jade-bright);
+    background: var(--color-ink);
   }
 
   .cta-title {
     margin-top: clamp(1.5rem, 3vw, 2.5rem);
     font-size: clamp(2.8rem, 7.5vw, 7rem);
-    color: var(--color-mist);
+    color: var(--color-ink);
     max-width: 13ch;
   }
 
   .cta-email {
     display: inline-block;
     margin-top: clamp(1.5rem, 4vw, 3rem);
-    font-size: clamp(1.9rem, 6vw, 5.4rem);
-    line-height: 0.95;
-    color: var(--color-jade-bright);
+    font-size: clamp(1.8rem, 5.6vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
     overflow-wrap: anywhere;
     transition: color 0.5s var(--ease-out);
   }
 
   .cta-email:hover {
-    color: var(--color-mist);
+    color: #5a2f00;
   }
 
   .cta-grid {
@@ -152,29 +164,42 @@ const { site } = Astro.props;
     gap: 1rem;
     padding-block: 0.7rem;
     font-size: 0.95rem;
-    color: color-mix(in srgb, var(--color-sage) 86%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 86%, transparent);
     transition: color 0.35s var(--ease-out);
   }
 
   .cta-socials a:hover {
-    color: var(--color-mist);
+    color: var(--color-ink);
   }
 
   .cta-handle {
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--color-ink) 75%, transparent);
   }
 
   .cta-text {
     max-width: 30ch;
     font-size: 0.92rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 78%, transparent);
   }
 
   .cta-text--muted {
-    color: color-mix(in srgb, var(--color-sage) 52%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  }
+
+  .contact-cta .btn--solid {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  .contact-cta .btn--solid:hover {
+    background: var(--color-bone);
+    border-color: var(--color-bone);
+    color: var(--color-ink);
   }
 
   @media (max-width: 860px) {
