@@ -98,7 +98,7 @@ function siteCard() {
         <h1 class="title display">Elias <span>Vane</span></h1>
         <p class="lede"><strong>Interfaces with a pulse.</strong><br>Independent creative developer building expressive, motion-led interfaces from Lisbon.</p>
       </div>
-      <div class="footer"><span>eliasvane.dev</span><span>Portfolio / 2026</span></div>
+      <div class="footer"><span>elias-vane.vercel.app</span><span>Portfolio / 2026</span></div>
     </div>
   </body></html>`;
 }
@@ -131,7 +131,7 @@ function projectCard(project) {
       <h1 class="title display">${project.title}</h1>
       <p class="summary">${project.summary}</p>
     </div>
-    <div class="footer"><span>eliasvane.dev</span><span>Selected work</span></div>
+    <div class="footer"><span>elias-vane.vercel.app</span><span>Selected work</span></div>
   </body></html>`;
 }
 

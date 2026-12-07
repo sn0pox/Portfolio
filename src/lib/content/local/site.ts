@@ -12,7 +12,7 @@ export const site: SiteSettings = {
   city: 'Lisbon',
   timezone: 'Europe/Lisbon',
   availability: 'Booking select projects — Q1 2027',
-  url: 'https://eliasvane.dev',
+  url: 'https://elias-vane.vercel.app',
   nav: [
     { label: 'Work', href: '/work' },
     { label: 'About', href: '/about' },
