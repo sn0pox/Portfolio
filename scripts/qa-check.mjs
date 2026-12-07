@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const BASE = 'http://localhost:4321';
+const BASE = process.env.BASE ?? 'http://localhost:4321';
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const report = [];
