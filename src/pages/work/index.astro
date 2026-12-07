@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { content } from '../../lib/content';
+
+const site = await content.getSite();
+const projects = await content.getProjects();
+
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'web', label: 'Web' },
+  { key: 'brand', label: 'Brand' },
+  { key: 'motion', label: 'Motion' },
+  { key: '3d', label: '3D' },
+];
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected projects by Elias Vane — identity, editorial platforms, design systems and generative web experiences."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="label eyebrow" data-reveal>Work — 2023 / 2025</p>
+      <h1 class="page-title display" data-split>Selected work.</h1>
+      <p class="page-intro" data-reveal data-reveal-delay="140">
+        A small, deliberate collection. Identity and build, editorial platforms, design systems and
+        the occasional experiment in sound and light.
+      </p>
+    </div>
+  </header>
+
+  <section class="index section">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter projects by discipline" data-reveal>
+        {
+          filters.map((filter) => (
+            <button
+              class:list={['filter', { 'is-active': filter.key === 'all' }]}
+              type="button"
+              data-filter={filter.key}
+              aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="index-grid">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <ContactCta site={site} />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: calc(var(--nav-h) + clamp(4rem, 12vh, 9rem));
+    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .page-title {
+    margin-top: 1.2rem;
+    font-size: clamp(3.4rem, 11vw, 11rem);
+    line-height: 0.82;
+    color: var(--color-mist);
+  }
+
+  .page-intro {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 52ch;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-sage) 80%, transparent);
+  }
+
+  .index {
+    border-top: 1px solid var(--line);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .filter {
+    padding: 0.55rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-sage) 24%, transparent);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+    transition:
+      background-color 0.4s var(--ease-out),
+      border-color 0.4s var(--ease-out),
+      color 0.4s var(--ease-out);
+  }
+
+  .filter:hover {
+    border-color: var(--color-sage);
+    color: var(--color-mist);
+  }
+
+  .filter.is-active {
+    background: var(--color-mist);
+    border-color: var(--color-mist);
+    color: var(--color-abyss);
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .index-grid > :nth-child(even) {
+    margin-top: clamp(2rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 560px) {
+    .filters {
+      gap: 0.35rem;
+    }
+
+    .filter {
+      padding: 0.5rem 0.72rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .page-head {
+      padding-top: calc(var(--nav-h) + 4rem);
+    }
+
+    .index-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .index-grid > :nth-child(even) {
+      margin-top: 0;
+    }
+  }
+</style>

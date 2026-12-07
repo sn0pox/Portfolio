@@ -1,0 +1,192 @@
+---
+import type { SiteSettings } from '../lib/content/types';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+---
+
+<section class="contact-cta section" id="contact">
+  <div class="container">
+    <div class="cta-head">
+      <p class="label eyebrow" data-reveal>06 — Contact</p>
+      <p class="cta-availability" data-reveal data-reveal-delay="80">
+        <span class="cta-dot" aria-hidden="true"></span>
+        {site.availability}
+      </p>
+    </div>
+
+    <h2 class="cta-title display" data-split>Have something in mind?</h2>
+
+    <a class="cta-email display" href={`mailto:${site.email}`} data-cursor="Email">
+      {site.email}
+    </a>
+
+    <div class="cta-grid">
+      <div class="cta-block" data-reveal>
+        <p class="label">Elsewhere</p>
+        <ul class="cta-socials">
+          {
+            site.socials.map((social) => (
+              <li>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  <span>{social.label}</span>
+                  <span class="cta-handle">{social.handle}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="cta-block" data-reveal data-reveal-delay="100">
+        <p class="label">Studio</p>
+        <p class="cta-text">
+          {site.location}<br />
+          <span data-local-time>Lisbon --:--</span>
+        </p>
+        <p class="cta-text cta-text--muted">
+          Best reached by email. I reply within two working days.
+        </p>
+      </div>
+
+      <div class="cta-block" data-reveal data-reveal-delay="200">
+        <p class="label">Start here</p>
+        <p class="cta-text">
+          A short note about the project, the timeline and the budget is enough to begin.
+        </p>
+        <a class="btn btn--solid" href={`mailto:${site.email}?subject=Project%20enquiry`} data-magnetic>
+          Send a brief
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    position: relative;
+    overflow: clip;
+    border-top: 1px solid var(--line);
+    background: var(--color-abyss);
+  }
+
+  .cta-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cta-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-jade-bright);
+  }
+
+  .cta-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-jade-bright);
+  }
+
+  .cta-title {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(2.8rem, 7.5vw, 7rem);
+    color: var(--color-mist);
+    max-width: 13ch;
+  }
+
+  .cta-email {
+    display: inline-block;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(1.9rem, 6vw, 5.4rem);
+    line-height: 0.95;
+    color: var(--color-jade-bright);
+    overflow-wrap: anywhere;
+    transition: color 0.5s var(--ease-out);
+  }
+
+  .cta-email:hover {
+    color: var(--color-mist);
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(3rem, 7vw, 6rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .cta-block {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .cta-socials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .cta-socials li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cta-socials a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--color-sage) 86%, transparent);
+    transition: color 0.35s var(--ease-out);
+  }
+
+  .cta-socials a:hover {
+    color: var(--color-mist);
+  }
+
+  .cta-handle {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+  }
+
+  .cta-text {
+    max-width: 30ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+  }
+
+  .cta-text--muted {
+    color: color-mix(in srgb, var(--color-sage) 52%, transparent);
+  }
+
+  @media (max-width: 860px) {
+    .cta-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .cta-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+</style>

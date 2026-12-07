@@ -1,0 +1,78 @@
+---
+const phrases = [
+  'Creative development',
+  'Interaction design',
+  'WebGL',
+  'Art direction',
+  'Motion systems',
+  'Design engineering',
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee-group">
+          {phrases.map((phrase) => (
+            <>
+              <span class="marquee-word">{phrase}</span>
+              <span class="marquee-star">✳</span>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: color-mix(in srgb, var(--color-deep) 18%, transparent);
+    padding-block: 0.95rem;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+  }
+
+  .marquee-word {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--color-sage) 78%, transparent);
+    white-space: nowrap;
+  }
+
+  .marquee-star {
+    color: var(--color-jade);
+    font-size: 0.7rem;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

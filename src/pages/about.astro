@@ -1,0 +1,370 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { content } from '../lib/content';
+
+const site = await content.getSite();
+const about = await content.getAbout();
+---
+
+<BaseLayout
+  title="About"
+  description="Elias Vane is an independent creative developer in Lisbon working where design and engineering overlap."
+>
+  <header class="about-head">
+    <div class="container">
+      <p class="label eyebrow" data-reveal>About — {site.city}, PT</p>
+      <h1 class="about-title display" data-split>{about.headline}</h1>
+      <p class="about-intro" data-reveal data-reveal-delay="140">{about.intro}</p>
+    </div>
+  </header>
+
+  <section class="about-main section">
+    <div class="container about-cols">
+      <div class="about-portrait duotone" data-reveal>
+        <Image
+          src={about.portrait}
+          alt={about.portraitAlt}
+          widths={[560, 840, 1120, 1400]}
+          sizes="(max-width: 860px) 92vw, 40vw"
+          loading="eager"
+        />
+      </div>
+
+      <div class="about-bio">
+        {
+          about.bio.map((paragraph, index) => (
+            <p data-reveal data-reveal-delay={index * 90}>{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="about-stats">
+    <div class="container stats-grid">
+      {
+        about.stats.map((stat, index) => (
+          <div class="stat" data-reveal data-reveal-delay={index * 70}>
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="timeline section">
+    <div class="container">
+      <div class="timeline-head">
+        <p class="label eyebrow" data-reveal>Path</p>
+        <h2 class="timeline-title display" data-split>A short history.</h2>
+      </div>
+
+      <ol class="timeline-list">
+        {
+          about.timeline.map((entry) => (
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-year">{entry.year}</span>
+              <div class="timeline-body">
+                <h3 class="timeline-role">{entry.title}</h3>
+                <p class="timeline-org">{entry.org}</p>
+                {entry.note && <p class="timeline-note">{entry.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="toolbelt mist">
+    <div class="container">
+      <div class="toolbelt-head">
+        <div>
+          <p class="label eyebrow" data-reveal>Toolbelt</p>
+          <h2 class="toolbelt-title display" data-split>What I reach for.</h2>
+        </div>
+        <p class="toolbelt-note" data-reveal data-reveal-delay="100">
+          Tools change; taste compounds. These are the ones I know deeply enough to forget about.
+        </p>
+      </div>
+
+      <ul class="tools">
+        {
+          about.tools.map((tool, index) => (
+            <li data-reveal data-reveal-delay={index * 40}>
+              {tool}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="recognition">
+        <p class="label">Recognition</p>
+        <ul class="recognition-list">
+          {about.recognition.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta site={site} />
+</BaseLayout>
+
+<style>
+  .about-head {
+    padding-top: calc(var(--nav-h) + clamp(4rem, 11vh, 8rem));
+    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .about-title {
+    margin-top: 1.2rem;
+    max-width: 14ch;
+    font-size: clamp(3.2rem, 10vw, 9.5rem);
+    line-height: 0.84;
+    color: var(--color-mist);
+  }
+
+  .about-intro {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 54ch;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+  }
+
+  .about-main {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-cols {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .about-portrait {
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+
+  .about-bio {
+    display: grid;
+    gap: 1.4rem;
+    padding-top: 0.5rem;
+  }
+
+  .about-bio p {
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    max-width: 52ch;
+  }
+
+  .about-bio p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.4em;
+    line-height: 0.72;
+    padding-right: 0.12em;
+    color: var(--color-jade-bright);
+  }
+
+  .about-stats {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-block: 1px solid var(--line);
+    background: color-mix(in srgb, var(--color-deep) 18%, transparent);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1rem;
+  }
+
+  .stat {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .stat-value {
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    line-height: 1;
+    color: var(--color-jade-bright);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-sage) 50%, transparent);
+  }
+
+  .timeline-head {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .timeline-title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    color: var(--color-mist);
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 0.3fr 1fr;
+    gap: clamp(1rem, 4vw, 4rem);
+    padding-block: clamp(1.4rem, 3vw, 2.2rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline-item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline-year {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--color-jade-bright);
+  }
+
+  .timeline-body {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+  }
+
+  .timeline-role {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: var(--step-1);
+    color: var(--color-mist);
+  }
+
+  .timeline-org {
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-sage) 55%, transparent);
+  }
+
+  .timeline-note {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-sage) 62%, transparent);
+  }
+
+  .toolbelt {
+    padding-block: clamp(5rem, 11vw, 10rem);
+  }
+
+  .toolbelt-head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+  }
+
+  .toolbelt-title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    color: var(--color-abyss);
+  }
+
+  .toolbelt-note {
+    max-width: 34ch;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-abyss) 70%, transparent);
+    padding-bottom: 0.5rem;
+  }
+
+  .tools {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tools li {
+    padding: 0.55rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-abyss) 22%, transparent);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-abyss) 82%, transparent);
+  }
+
+  .recognition {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+  }
+
+  .recognition-list {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 2rem;
+  }
+
+  .recognition-list li {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-abyss) 78%, transparent);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-abyss) 14%, transparent);
+  }
+
+  @media (max-width: 860px) {
+    .about-cols {
+      grid-template-columns: 1fr;
+    }
+
+    .about-portrait {
+      position: static;
+      aspect-ratio: 5 / 4;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .timeline-body {
+      grid-template-columns: 1fr;
+    }
+
+    .toolbelt-head {
+      grid-template-columns: 1fr;
+    }
+
+    .recognition-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>

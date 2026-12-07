@@ -1,0 +1,202 @@
+---
+import type { Stat } from '../lib/content/types';
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+
+const groups = [
+  {
+    index: '01',
+    title: 'Design',
+    copy: 'Direction, interface and the systems that hold them together.',
+    items: ['Art direction', 'Interface design', 'Design systems', 'Prototyping'],
+  },
+  {
+    index: '02',
+    title: 'Build',
+    copy: 'Fast, accessible front-ends with room for the strange idea.',
+    items: ['Astro & React', 'TypeScript', 'WebGL / Three.js', 'Performance'],
+  },
+  {
+    index: '03',
+    title: 'Motion',
+    copy: 'Choreography with a reason — never animation for its own sake.',
+    items: ['GSAP & ScrollTrigger', 'Page transitions', 'Scroll systems', '3D & shaders'],
+  },
+];
+---
+
+<section class="capabilities mist" id="capabilities">
+  <div class="container">
+    <div class="cap-head">
+      <div>
+        <p class="label eyebrow" data-reveal>04 — Capabilities</p>
+        <h2 class="cap-title display" data-split>Design, build, motion.</h2>
+      </div>
+      <p class="cap-intro" data-reveal data-reveal-delay="120">
+        One pair of hands from first sketch to production. I work best with small teams who care
+        about the last five percent.
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      {
+        groups.map((group, index) => (
+          <article class="cap-item" data-reveal data-reveal-delay={index * 100}>
+            <span class="cap-index">{group.index}</span>
+            <h3 class="cap-item-title">{group.title}</h3>
+            <p class="cap-item-copy">{group.copy}</p>
+            <ul class="cap-list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <dl class="cap-stats">
+      {
+        stats.map((stat, index) => (
+          <div class="cap-stat" data-reveal data-reveal-delay={index * 80}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .capabilities {
+    padding-block: clamp(5rem, 11vw, 10rem);
+    background: var(--color-mist);
+    color: var(--color-abyss);
+  }
+
+  .cap-head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+  }
+
+  .cap-title {
+    margin-top: 1rem;
+    font-size: clamp(2.6rem, 6.4vw, 6rem);
+    color: var(--color-abyss);
+    max-width: 12ch;
+  }
+
+  .cap-intro {
+    max-width: 34ch;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-abyss) 76%, transparent);
+    padding-bottom: 0.5rem;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .cap-item {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+  }
+
+  .cap-index {
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    color: var(--color-jade);
+  }
+
+  .cap-item-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    line-height: 1;
+    color: var(--color-abyss);
+  }
+
+  .cap-item-copy {
+    max-width: 30ch;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-abyss) 70%, transparent);
+  }
+
+  .cap-list {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-abyss) 16%, transparent);
+    padding-top: 1rem;
+  }
+
+  .cap-list li {
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--color-abyss) 80%, transparent);
+  }
+
+  .cap-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+  }
+
+  .cap-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.4rem;
+  }
+
+  .cap-stat dd {
+    margin: 0;
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    line-height: 1;
+    color: var(--color-jade);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cap-stat dt {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-abyss) 55%, transparent);
+  }
+
+  @media (max-width: 860px) {
+    .cap-head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .cap-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .cap-stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1rem;
+    }
+  }
+</style>

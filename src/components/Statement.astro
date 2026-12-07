@@ -1,0 +1,115 @@
+---
+import type { SiteSettings } from '../lib/content/types';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+---
+
+<section class="statement section" id="statement">
+  <div class="container statement-grid">
+    <div class="statement-aside">
+      <p class="label eyebrow" data-reveal>01 — Studio</p>
+      <p class="statement-note" data-reveal data-reveal-delay="120">
+        Independent since 2022. Working with studios, founders and the occasional museum.
+      </p>
+    </div>
+
+    <div class="statement-body">
+      <h2 class="statement-title display" data-split>Less template. More pulse.</h2>
+      <p class="statement-copy" data-reveal data-reveal-delay="180">
+        I’m {site.firstName}, a creative developer working where design and engineering overlap. I
+        prototype in the browser, art-direct with type, and build the systems that keep a site
+        coherent long after launch.
+      </p>
+
+      <ul class="statement-list" data-reveal data-reveal-delay="260">
+        <li><span>01</span> Expressive front-ends</li>
+        <li><span>02</span> Motion & interaction</li>
+        <li><span>03</span> Design systems that ship</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .statement {
+    background:
+      radial-gradient(ellipse 50% 60% at 85% 20%, color-mix(in srgb, var(--color-deep) 22%, transparent), transparent 70%),
+      var(--color-abyss);
+  }
+
+  .statement-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 2fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .statement-aside {
+    display: grid;
+    gap: 2rem;
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+
+  .statement-note {
+    max-width: 24ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-sage) 62%, transparent);
+  }
+
+  .statement-title {
+    font-size: clamp(2.8rem, 7.5vw, 7rem);
+    color: var(--color-mist);
+    max-width: 14ch;
+  }
+
+  .statement-copy {
+    margin-top: clamp(1.5rem, 3vw, 2.6rem);
+    max-width: 50ch;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-sage) 86%, transparent);
+  }
+
+  .statement-list {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    max-width: 42rem;
+  }
+
+  .statement-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+  }
+
+  .statement-list span {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--color-jade-bright);
+  }
+
+  @media (max-width: 820px) {
+    .statement-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .statement-aside {
+      position: static;
+      gap: 1rem;
+    }
+  }
+</style>

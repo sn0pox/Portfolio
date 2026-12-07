@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Statement from '../components/Statement.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import FieldNotes from '../components/FieldNotes.astro';
+import Capabilities from '../components/Capabilities.astro';
+import AboutTeaser from '../components/AboutTeaser.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { content } from '../lib/content';
+
+const site = await content.getSite();
+const projects = await content.getFeaturedProjects();
+const gallery = await content.getGallery();
+const about = await content.getAbout();
+---
+
+<BaseLayout description={site.description}>
+  <Hero site={site} />
+  <Marquee />
+  <Statement site={site} />
+  <SelectedWork projects={projects} />
+  <FieldNotes items={gallery} />
+  <Capabilities stats={about.stats} />
+  <AboutTeaser about={about} site={site} />
+  <ContactCta site={site} />
+</BaseLayout>

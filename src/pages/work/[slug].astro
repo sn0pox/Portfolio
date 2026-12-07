@@ -1,0 +1,392 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { content } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await content.getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const projects = await content.getProjects();
+const position = projects.findIndex((item) => item.slug === project.slug);
+const next = projects[(position + 1) % projects.length];
+---
+
+<BaseLayout
+  title={project.title}
+  description={project.summary}
+  image={`/og/${project.slug}.jpg`}
+>
+  <article class="case">
+    <header class="case-head">
+      <div class="container">
+        <a class="back" href="/work" data-cursor="Index">← All work</a>
+
+        <p class="label eyebrow case-eyebrow">{project.year} — {project.client}</p>
+        <h1 class="case-title display" data-split>{project.title}</h1>
+        <p class="case-summary" data-reveal data-reveal-delay="140">{project.summary}</p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Client</dt>
+            <dd>{project.client}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>Disciplines</dt>
+            <dd>{project.disciplines.join(', ')}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="case-cover duotone" data-reveal>
+        <Image
+          src={project.cover}
+          alt={`${project.title} — ${project.summary}`}
+          widths={[800, 1200, 1600, 2000]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <div class="container case-body">
+      <p class="case-intro" data-reveal>{project.intro}</p>
+
+      <div class="case-sections">
+        {
+          project.sections.map((section) => (
+            <section class="case-section">
+              <h2 class="case-section-title label">{section.heading}</h2>
+              <div class="case-section-body">
+                {section.body.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="container case-media">
+      {
+        project.gallery.map((item) => (
+          <figure class="case-figure" data-reveal>
+            <div class="case-figure-media duotone">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={[800, 1200, 1600]}
+                sizes="100vw"
+                loading="lazy"
+              />
+            </div>
+            {item.caption && <figcaption class="case-caption">{item.caption}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="container case-foot">
+      <div class="case-stack">
+        <p class="label">Stack</p>
+        <ul class="chip-list">
+          {project.stack.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="case-credits">
+        <p class="label">Credits</p>
+        <dl class="credit-list">
+          {
+            project.credits.map((credit) => (
+              <div class="credit">
+                <dt>{credit.role}</dt>
+                <dd>{credit.name}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <a class="next" href={`/work/${next.slug}`} data-cursor="Next">
+      <div class="next-media duotone">
+        <Image
+          src={next.cover}
+          alt={`${next.title} — ${next.summary}`}
+          widths={[800, 1200, 1600]}
+          sizes="100vw"
+          loading="lazy"
+        />
+      </div>
+      <div class="next-copy container">
+        <span class="label">Next project</span>
+        <span class="next-title display">{next.title}</span>
+        <span class="next-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    --case-bg: var(--color-deep);
+  }
+
+  .case-head {
+    padding-top: calc(var(--nav-h) + clamp(3.5rem, 10vh, 7rem));
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-sage) 60%, transparent);
+    transition: color 0.35s var(--ease-out);
+  }
+
+  .back:hover {
+    color: var(--color-mist);
+  }
+
+  .case-eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .case-title {
+    font-size: clamp(4rem, 15vw, 15rem);
+    line-height: 0.8;
+    color: var(--color-mist);
+  }
+
+  .case-summary {
+    margin-top: 1.2rem;
+    max-width: 46ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--color-sage) 82%, transparent);
+  }
+
+  .case-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-meta dt {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-sage) 45%, transparent);
+    margin-bottom: 0.35rem;
+  }
+
+  .case-meta dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+  }
+
+  .case-cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 2px;
+  }
+
+  .case-body {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .case-intro {
+    max-width: 24ch;
+    font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+    line-height: 1.28;
+    color: var(--color-mist);
+  }
+
+  .case-sections {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    max-width: 68rem;
+  }
+
+  .case-section {
+    display: grid;
+    grid-template-columns: 0.55fr 1.45fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-section-title {
+    padding-top: 0.4rem;
+  }
+
+  .case-section-body {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 62ch;
+  }
+
+  .case-section-body p {
+    font-size: var(--step-0);
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+  }
+
+  .case-media {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  .case-figure-media {
+    aspect-ratio: 3 / 2;
+    border-radius: 2px;
+  }
+
+  .case-caption {
+    margin-top: 0.7rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-sage) 50%, transparent);
+  }
+
+  .case-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .chip-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .chip-list li {
+    padding: 0.38rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-sage) 22%, transparent);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+  }
+
+  .credit-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+  }
+
+  .credit {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .credit dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: color-mix(in srgb, var(--color-sage) 45%, transparent);
+  }
+
+  .credit dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: color-mix(in srgb, var(--color-sage) 84%, transparent);
+    text-align: right;
+  }
+
+  .next {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+  }
+
+  .next-media {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+  }
+
+  .next-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .next-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.8rem;
+    padding-block: clamp(4rem, 10vw, 8rem);
+    align-items: start;
+  }
+
+  .next-title {
+    font-size: clamp(3.4rem, 12vw, 12rem);
+    line-height: 0.82;
+    color: var(--color-mist);
+    transition: color 0.5s var(--ease-out);
+  }
+
+  .next:hover .next-title {
+    color: var(--color-jade-bright);
+  }
+
+  .next-arrow {
+    font-size: 1.4rem;
+    color: var(--color-mist);
+  }
+
+  @media (max-width: 760px) {
+    .case-meta {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .case-section {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .case-foot {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import type { GalleryItem } from '../lib/content/types';
+
+interface Props {
+  items: GalleryItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="field" data-gallery aria-labelledby="field-title">
+  <div class="container field-head">
+    <div>
+      <p class="label eyebrow" data-reveal>03 — Field notes</p>
+      <h2 id="field-title" class="field-title display" data-split>Between the work.</h2>
+    </div>
+    <p class="field-note" data-reveal data-reveal-delay="100">
+      Photographs from walks, site visits and the long way home. A running index of things worth
+      looking at twice.
+    </p>
+  </div>
+
+  <div class="field-viewport" data-lenis-prevent>
+    <div class="field-track" data-gallery-track>
+      {
+        items.map((item, index) => (
+          <figure class="field-item" data-reveal data-reveal-delay={index * 60}>
+            <div class="field-media duotone">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={[420, 640, 900]}
+                sizes="(max-width: 900px) 72vw, 30vw"
+                loading="lazy"
+              />
+              <span class="field-number">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <figcaption class="field-caption">
+              <span class="field-caption-title">{item.caption}</span>
+              <span class="field-caption-meta">{item.location} — {item.year}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+
+      <div class="field-end" aria-hidden="true">
+        <p class="field-end-title display">Keep<br />looking.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container field-foot">
+    <span class="field-hint">Drag / scroll sideways</span>
+    <a class="field-link link-line" href="/about">More about the studio</a>
+  </div>
+</section>
+
+<style>
+  .field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.5rem, 3vh, 2.5rem);
+    height: 100svh;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 55% 50% at 12% 80%, color-mix(in srgb, var(--color-deep) 24%, transparent), transparent 70%),
+      var(--color-abyss);
+  }
+
+  .field-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: clamp(2rem, 5vh, 3rem);
+  }
+
+  .field-title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 5.6vw, 5.2rem);
+    color: var(--color-mist);
+  }
+
+  .field-note {
+    max-width: 30ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-sage) 58%, transparent);
+    padding-bottom: 0.4rem;
+  }
+
+  .field-viewport {
+    overflow: hidden;
+  }
+
+  .field-track {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1.2rem, 2.6vw, 2.6rem);
+    width: max-content;
+    padding-inline: var(--gutter);
+    will-change: transform;
+  }
+
+  .field-item {
+    flex: none;
+    width: clamp(200px, 35vh, 380px);
+  }
+
+  .field-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+
+  .field-number {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 2;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--color-mist);
+    mix-blend-mode: difference;
+  }
+
+  .field-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+  }
+
+  .field-caption-title {
+    color: var(--color-mist);
+    font-size: 0.9rem;
+  }
+
+  .field-caption-meta {
+    color: color-mix(in srgb, var(--color-sage) 48%, transparent);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .field-end {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: clamp(200px, 30vh, 320px);
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+
+  .field-end-title {
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    color: var(--color-jade-bright);
+    text-align: center;
+    line-height: 0.9;
+  }
+
+  .field-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  .field-hint {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+  }
+
+  .field-link {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-sage) 72%, transparent);
+  }
+
+  @media (max-width: 899px) {
+    .field {
+      height: auto;
+      padding-block: clamp(4rem, 10vw, 6rem);
+      gap: 2rem;
+    }
+
+    .field-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .field-note {
+      max-width: 42ch;
+    }
+
+    .field-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .field-track {
+      transform: none !important;
+      gap: 1.1rem;
+    }
+
+    .field-item {
+      width: min(72vw, 340px);
+      scroll-snap-align: start;
+    }
+
+    .field-end {
+      width: min(56vw, 260px);
+    }
+
+    .field-hint {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" noindex description="That page has wandered off.">
+  <section class="notfound">
+    <div class="container">
+      <p class="label eyebrow" data-reveal>404 — Not found</p>
+      <h1 class="notfound-title display" data-split>Lost the thread.</h1>
+      <p class="notfound-copy" data-reveal data-reveal-delay="140">
+        This page has wandered off. The work is still where you left it.
+      </p>
+      <div class="notfound-actions" data-reveal data-reveal-delay="220">
+        <a class="btn btn--solid" href="/">Back home</a>
+        <a class="btn" href="/work">See the work</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--nav-h) + 4rem) 4rem;
+  }
+
+  .notfound-title {
+    margin-top: 1.2rem;
+    font-size: clamp(4rem, 14vw, 13rem);
+    line-height: 0.82;
+    color: var(--color-mist);
+  }
+
+  .notfound-copy {
+    margin-top: 1.5rem;
+    max-width: 40ch;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-sage) 76%, transparent);
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+</style>

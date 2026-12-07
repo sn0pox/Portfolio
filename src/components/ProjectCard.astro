@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/content/types';
+
+interface Props {
+  project: Project;
+  index: number;
+  reveal?: boolean;
+}
+
+const { project, index, reveal = true } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<a
+  class="project"
+  href={`/work/${project.slug}`}
+  data-cursor="View"
+  data-project
+  data-disciplines={project.disciplines.join(' ')}
+  data-reveal={reveal ? '' : undefined}
+  data-reveal-delay={reveal ? index * 80 : undefined}
+>
+  <div class="project-media duotone">
+    <Image
+      src={project.cover}
+      alt={`${project.title} — ${project.summary}`}
+      widths={[480, 720, 960, 1280, 1600]}
+      sizes="(max-width: 800px) 92vw, 46vw"
+      loading="lazy"
+    />
+    <span class="project-number">{number}</span>
+    <span class="project-arrow" aria-hidden="true">↗</span>
+  </div>
+
+  <div class="project-meta">
+    <h3 class="project-title display">{project.title}</h3>
+    <span class="project-year">{project.year}</span>
+  </div>
+
+  <div class="project-detail">
+    <p class="project-summary">{project.summary}</p>
+    <p class="project-tags">{project.tags.join(' / ')}</p>
+  </div>
+</a>
+
+<style>
+  .project {
+    display: block;
+    position: relative;
+  }
+
+  .project-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+  }
+
+  .project-number {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--color-mist);
+    mix-blend-mode: difference;
+  }
+
+  .project-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid color-mix(in srgb, var(--color-mist) 45%, transparent);
+    border-radius: 999px;
+    color: var(--color-mist);
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+
+  .project:hover .project-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+    color: var(--color-mist);
+    transition: color 0.5s var(--ease-out);
+  }
+
+  .project:hover .project-title {
+    color: var(--color-jade-bright);
+  }
+
+  .project-year {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-sage) 58%, transparent);
+    flex: none;
+  }
+
+  .project-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .project-summary {
+    max-width: 34ch;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-sage) 80%, transparent);
+  }
+
+  .project-tags {
+    flex: none;
+    max-width: 12ch;
+    text-align: right;
+    font-size: 0.64rem;
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-sage) 42%, transparent);
+  }
+
+  @media (max-width: 640px) {
+    .project-detail {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .project-tags {
+      text-align: left;
+      max-width: none;
+    }
+  }
+</style>
