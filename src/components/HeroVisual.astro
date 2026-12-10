@@ -51,6 +51,17 @@
 
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+  const smoothstep = (edge0: number, edge1: number, value: number) => {
+    const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  const readColor = (name: string, fallback: string) => {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const value = /^#?[0-9a-f]{6}$/i.test(raw) ? raw.replace('#', '') : fallback;
+    return [0, 2, 4].map((offset) => parseInt(value.slice(offset, offset + 2), 16));
+  };
+
   function initAscii() {
     asciiCleanup?.();
     asciiCleanup = undefined;
@@ -67,12 +78,16 @@
     if (!ctx) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ink = readColor('--color-ink', '070708');
+    const bone = readColor('--color-bone', 'f2ede2');
+    const accent = readColor('--color-accent', 'e5484d');
 
     let width = 0;
     let height = 0;
     let inside = false;
     let frame = 0;
     let lastDraw = 0;
+    const pointer = { x: 0, y: 0 };
     const startedAt = performance.now();
 
     const resize = () => {
@@ -91,24 +106,49 @@
       if (!width || !height) return;
 
       ctx.clearRect(0, 0, width, height);
+      if (!inside) return;
 
-      const cols = Math.round(clamp(width / 9, 46, 64));
+      const cols = Math.round(clamp(width / 5.8, 64, 108));
       const cellW = width / cols;
-      const rows = Math.max(1, Math.round(height / (cellW * 1.55)));
+      const rows = Math.max(1, Math.round(height / (cellW * 1.5)));
       const cellH = height / rows;
       const cx = width / 2;
       const cy = height / 2;
       const radius = Math.min(width, height) * 0.385;
-      const fontSize = Math.min(cellH * 1.12, cellW * 1.85);
+      const lens = Math.min(width, height) * 0.22;
+      const px = pointer.x;
+      const py = pointer.y;
+      const fontSize = Math.min(cellH * 1.02, cellW * 1.66);
+
+      const disc = ctx.createRadialGradient(px, py, 0, px, py, lens);
+      disc.addColorStop(0, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.9)`);
+      disc.addColorStop(0.78, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.88)`);
+      disc.addColorStop(0.92, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.66)`);
+      disc.addColorStop(1, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0)`);
+      ctx.fillStyle = disc;
+      ctx.beginPath();
+      ctx.arc(px, py, lens, 0, Math.PI * 2);
+      ctx.fill();
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `400 ${fontSize}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `400 ${fontSize}px "Cascadia Mono", Consolas, "SF Mono", Menlo, ui-monospace, monospace`;
 
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
+      const minCol = Math.max(0, Math.floor((px - lens) / cellW));
+      const maxCol = Math.min(cols - 1, Math.ceil((px + lens) / cellW));
+      const minRow = Math.max(0, Math.floor((py - lens) / cellH));
+      const maxRow = Math.min(rows - 1, Math.ceil((py + lens) / cellH));
+
+      for (let row = minRow; row <= maxRow; row += 1) {
+        for (let col = minCol; col <= maxCol; col += 1) {
           const x = (col + 0.5) * cellW;
           const y = (row + 0.5) * cellH;
+          const lensDist = Math.hypot(x - px, y - py);
+          if (lensDist > lens) continue;
+
+          const fall = 1 - smoothstep(lens * 0.86, lens, lensDist);
+          if (fall <= 0.02) continue;
+
           const nx = (x - cx) / radius;
           const ny = (y - cy) / radius;
           const dist = Math.hypot(nx, ny);
@@ -130,16 +170,18 @@
             Math.sin(nx * 2.7 + time * 0.5) * Math.cos(ny * 3.1 - time * 0.35) * 0.5 +
             Math.sin((nx + ny) * 4.6 + time * 0.7) * 0.25;
           const light = -nx * 0.35 - ny * 0.5 + z * 0.8;
-          const shade = clamp(0.18 + light * 0.65 + noise * 0.1, 0, 1);
+          const shade = clamp(0.55 + light * 0.22 + noise * 0.16, 0, 1);
 
           const index = Math.min(RAMP.length - 1, Math.floor(shade * (RAMP.length - 1)));
           const char = RAMP[index];
           if (char === ' ') continue;
 
-          if (edge > 0.88) {
-            ctx.fillStyle = `rgba(229, 72, 77, ${0.6 + shade * 0.4})`;
+          const alpha = (0.58 + shade * 0.36) * fall;
+
+          if (edge > 0.9) {
+            ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${alpha})`;
           } else {
-            ctx.fillStyle = `rgba(242, 237, 226, ${0.34 + shade * 0.6})`;
+            ctx.fillStyle = `rgba(${bone[0]}, ${bone[1]}, ${bone[2]}, ${alpha})`;
           }
 
           ctx.fillText(char, x, y);
@@ -149,7 +191,7 @@
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      if (now - lastDraw < 52) return;
+      if (now - lastDraw < 40) return;
       lastDraw = now;
       draw((now - startedAt) / 1000);
     };
@@ -171,11 +213,8 @@
 
       if (next) {
         resize();
-        if (reduced) {
-          draw(0.6);
-        } else {
-          start();
-        }
+        draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
+        if (!reduced) start();
       } else {
         stop();
       }
@@ -183,16 +222,26 @@
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = visual.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
-      setInside(Math.hypot(dx, dy) < rect.width * 0.42);
+      const next = Math.hypot(dx, dy) < rect.width * 0.46;
+
+      setInside(next);
+
+      if (inside) {
+        draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
+        lastDraw = performance.now();
+      }
     };
 
     const onLeave = () => setInside(false);
 
     const onResize = () => {
       resize();
-      if (inside) draw(reduced ? 0.6 : (performance.now() - startedAt) / 1000);
+      if (inside) draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
     };
 
     const resizeObserver = new ResizeObserver(onResize);
@@ -298,21 +347,11 @@
     height: 100%;
     opacity: 0;
     z-index: 2;
-    transition: opacity 0.5s var(--ease-out);
+    transition: opacity 0.28s var(--ease-out);
   }
 
   .hero-visual.is-ascii .hero-ascii {
     opacity: 1;
-  }
-
-  .hero-visual.is-ascii .hero-canvas {
-    opacity: 0.14;
-    filter: blur(1.5px);
-  }
-
-  .hero-visual.is-ascii .hero-poster {
-    opacity: 0.12;
-    filter: blur(18px) saturate(0.8);
   }
 
   @media (max-width: 1023px) {

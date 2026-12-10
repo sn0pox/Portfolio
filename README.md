@@ -128,12 +128,12 @@ Plex Mono for labels, numerals, nav and captions. All display faces are weight 4
 ## The hero blob
 
 - `src/components/HeroVisual.astro` mounts the scene after the page loads, only on viewports
-  `>= 800px` with WebGL available. On pointer-capable screens, hovering the orb crossfades to a
-  canvas ASCII rendering; reduced motion paints a single static ASCII frame.
+  `>= 800px` with WebGL available. On pointer-capable screens, a soft-edged lens of ASCII type
+  follows the cursor across the orb; reduced motion draws one static frame as the lens moves.
 - `src/lib/three/blob.ts` owns the shader, camera, pointer/scroll response, and cleanup. It
   renders a single static frame when `prefers-reduced-motion: reduce` is set.
 - `public/hero-blob.webp` is the fallback poster for mobile, no-WebGL, and slow connections; the
-  ASCII hover still works over the poster when WebGL is unavailable.
+  ASCII lens still works over the poster when WebGL is unavailable.
 - The orb is positioned to clear the `Portfolio / 2026` index and the script name at every
   breakpoint, and the nav has no top gradient band at rest.
 - Navigation uses Astro's `ClientRouter`; the hero is torn down on `astro:before-swap` and
