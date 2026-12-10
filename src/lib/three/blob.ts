@@ -175,9 +175,9 @@ export function mountBlob(container: HTMLElement, options: BlobOptions = {}): ()
     uTime: { value: 0 },
     uPointer: { value: new THREE.Vector2(0, 0) },
     uScroll: { value: 0 },
-    uColorDeep: { value: new THREE.Color('#08191b') },
-    uColorJade: { value: new THREE.Color('#2b7f83') },
-    uColorRim: { value: new THREE.Color('#ff9a00') },
+    uColorDeep: { value: new THREE.Color('#150c0e') },
+    uColorJade: { value: new THREE.Color('#4a3034') },
+    uColorRim: { value: new THREE.Color('#ff6b66') },
   };
 
   const geometry = new THREE.IcosahedronGeometry(1.32, 32);
@@ -193,7 +193,7 @@ export function mountBlob(container: HTMLElement, options: BlobOptions = {}): ()
   scene.add(group);
 
   const haloUniforms = {
-    uColor: { value: new THREE.Color('#ff9a00') },
+    uColor: { value: new THREE.Color('#ff6b66') },
   };
 
   const haloGeometry = new THREE.IcosahedronGeometry(1.46, 3);

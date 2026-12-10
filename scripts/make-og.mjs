@@ -44,8 +44,8 @@ const shared = `
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
-    background: #224248;
-    color: #c3d5d5;
+    background: #0b0b0c;
+    color: #b9b2a6;
     font-family: 'Ovo', Georgia, serif;
     position: relative;
   }
@@ -53,26 +53,26 @@ const shared = `
     display: flex; align-items: center; gap: 14px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: #9dbbbe;
+    color: #8e887d;
   }
-  .eyebrow::before { content: ''; width: 40px; height: 1px; background: #44a1a4; }
+  .eyebrow::before { content: ''; width: 40px; height: 1px; background: #e5484d; }
   .display { font-family: 'Mea Culpa', cursive; font-weight: 400; line-height: 0.98; }
   .brand {
     position: absolute; top: 46px; left: 64px;
     display: flex; align-items: center; gap: 12px;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #f2efe6;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #f2ede2;
   }
   .mark {
     display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
-    border: 1px solid rgba(195, 213, 213, 0.4); font-size: 11px; letter-spacing: 0.06em;
+    border: 1px solid rgba(185, 178, 166, 0.4); font-size: 11px; letter-spacing: 0.06em;
   }
   .footer {
     position: absolute; left: 64px; right: 64px; bottom: 40px;
     display: flex; justify-content: space-between; align-items: baseline;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: rgba(195, 213, 213, 0.55);
+    color: rgba(185, 178, 166, 0.55);
   }
 `;
 
@@ -83,21 +83,21 @@ function siteCard() {
     .aura {
       position: absolute; width: 760px; height: 760px; right: -150px; top: -70px; border-radius: 50%;
       background:
-        radial-gradient(circle at 42% 38%, rgba(255, 154, 0, 0.55), transparent 30%),
-        radial-gradient(circle at 58% 60%, rgba(68, 161, 164, 0.85), transparent 56%),
-        radial-gradient(circle at 50% 50%, rgba(50, 94, 106, 0.95), transparent 74%);
+        radial-gradient(circle at 42% 38%, rgba(255, 107, 102, 0.5), transparent 30%),
+        radial-gradient(circle at 58% 60%, rgba(74, 48, 52, 0.85), transparent 56%),
+        radial-gradient(circle at 50% 50%, rgba(21, 13, 15, 0.95), transparent 74%);
       filter: blur(28px);
     }
     .rim {
       position: absolute; width: 700px; height: 700px; right: -120px; top: -40px; border-radius: 50%;
-      border: 1px solid rgba(255, 154, 0, 0.2);
+      border: 1px solid rgba(229, 72, 77, 0.24);
       filter: blur(1px);
     }
     .content { position: absolute; left: 64px; top: 170px; right: 300px; }
-    .title { font-size: 150px; color: #f2efe6; margin: 24px 0 0; letter-spacing: 0.005em; }
-    .title span { color: #ff9a00; }
-    .lede { margin-top: 28px; font-size: 22px; line-height: 1.5; color: rgba(195, 213, 213, 0.86); max-width: 34ch; }
-    .lede strong { color: #f2efe6; font-weight: 400; }
+    .title { font-size: 150px; color: #f2ede2; margin: 24px 0 0; letter-spacing: 0.005em; }
+    .title span { color: #e5484d; }
+    .lede { margin-top: 28px; font-size: 22px; line-height: 1.5; color: rgba(185, 178, 166, 0.86); max-width: 34ch; }
+    .lede strong { color: #f2ede2; font-weight: 400; }
   </style></head><body>
     <div class="stage">
       <div class="aura"></div><div class="rim"></div>
@@ -123,13 +123,13 @@ function projectCard(project) {
     .scrim {
       position: absolute; inset: 0;
       background:
-        linear-gradient(90deg, rgba(14, 30, 34, 0.94) 0%, rgba(14, 30, 34, 0.62) 46%, rgba(14, 30, 34, 0.16) 100%),
-        linear-gradient(0deg, rgba(14, 30, 34, 0.88) 0%, transparent 55%),
-        rgba(50, 94, 106, 0.22);
+        linear-gradient(90deg, rgba(7, 7, 8, 0.94) 0%, rgba(7, 7, 8, 0.62) 46%, rgba(7, 7, 8, 0.16) 100%),
+        linear-gradient(0deg, rgba(7, 7, 8, 0.88) 0%, transparent 55%),
+        rgba(21, 21, 23, 0.22);
     }
     .content { position: absolute; left: 64px; bottom: 112px; right: 220px; }
-    .title { font-size: 168px; color: #f2efe6; margin: 22px 0 0; }
-    .summary { margin-top: 22px; font-size: 23px; line-height: 1.45; color: rgba(242, 239, 230, 0.82); max-width: 24ch; }
+    .title { font-size: 168px; color: #f2ede2; margin: 22px 0 0; }
+    .summary { margin-top: 22px; font-size: 23px; line-height: 1.45; color: rgba(242, 237, 226, 0.82); max-width: 24ch; }
     .brand, .footer { z-index: 2; }
   </style></head><body>
     <img class="shot" src="${BASE}/src/assets/work/${project.slug}/cover.jpg" alt="">

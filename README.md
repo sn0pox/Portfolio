@@ -1,7 +1,8 @@
 # Elias Vane — Portfolio
 
-An editorial portfolio for a creative developer: serif display type, a deep jade palette, and a
-liquid-jade blob rendered in WebGL. Built with Astro, shipped as static HTML.
+An editorial portfolio for a creative developer: calligraphic display type, an ink-and-bone palette
+with a signal-red accent, and a liquid ember blob rendered in WebGL. Built with Astro, shipped as
+static HTML.
 
 The site is a complete, production-shaped shell with placeholder content. Swap the content
 modules, the name, and the links, and it is ready for a real person.
@@ -105,18 +106,20 @@ Tokens are defined once in `src/styles/global.css`:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--color-ink` | `#0E1E22` | Footer, deep panels, text on amber |
-| `--color-slate` | `#224248` | Page background |
-| `--color-slate-2` | `#325E6A` | Capabilities panel, depth |
-| `--color-teal` | `#44A1A4` | Accent, large text, links |
-| `--color-teal-bright` | `#6FC3C4` | Links and highlights on ink |
-| `--color-amber` | `#FF9A00` | The single warm moment (CTA, focus) |
-| `--color-bone` | `#F2EFE6` | Headings, paper section |
-| `--color-text` | `#C3D5D5` | Body text |
-| `--color-muted` | `#9DBBBE` | Secondary text |
+| `--color-ink` | `#070708` | Deepest background, text on accent |
+| `--color-slate` | `#0B0B0C` | Page background |
+| `--color-graphite` | `#151517` | Panels, depth |
+| `--color-panel` | `#1D1D20` | Raised surfaces |
+| `--color-accent` | `#E5484D` | Accent, links, CTA panel |
+| `--color-accent-soft` | `#FF7A7A` | Highlights on ink |
+| `--color-accent-ink` | `#8C1C22` | Accent type on bone paper |
+| `--color-bone` | `#F2EDE2` | Headings, paper section |
+| `--color-text` | `#B9B2A6` | Body text |
+| `--color-muted` | `#8E887D` | Secondary text |
 
-Legacy names (`--color-abyss`, `--color-jade`, `--color-sage`, `--color-mist`) are aliased to the
-new palette so older components keep working; prefer the semantic names in new work.
+Legacy names (`--color-abyss`, `--color-deep`, `--color-teal`, `--color-amber`, `--color-jade`,
+`--color-sage`, `--color-mist`) are aliased to the new palette so older components keep working;
+prefer the semantic names in new work.
 
 Typography uses Mea Culpa for display and page titles, Ovo for body and section headings, and IBM
 Plex Mono for labels, numerals, nav and captions. All display faces are weight 400 only;
@@ -125,10 +128,14 @@ Plex Mono for labels, numerals, nav and captions. All display faces are weight 4
 ## The hero blob
 
 - `src/components/HeroVisual.astro` mounts the scene after the page loads, only on viewports
-  `>= 800px` with WebGL available.
+  `>= 800px` with WebGL available. On pointer-capable screens, hovering the orb crossfades to a
+  canvas ASCII rendering; reduced motion paints a single static ASCII frame.
 - `src/lib/three/blob.ts` owns the shader, camera, pointer/scroll response, and cleanup. It
   renders a single static frame when `prefers-reduced-motion: reduce` is set.
-- `public/hero-blob.webp` is the fallback poster for mobile, no-WebGL, and slow connections.
+- `public/hero-blob.webp` is the fallback poster for mobile, no-WebGL, and slow connections; the
+  ASCII hover still works over the poster when WebGL is unavailable.
+- The orb is positioned to clear the `Portfolio / 2026` index and the script name at every
+  breakpoint, and the nav has no top gradient band at rest.
 - Navigation uses Astro's `ClientRouter`; the hero is torn down on `astro:before-swap` and
   remounted on `astro:page-load`, guarded by a boot token so only one canvas can exist.
 
