@@ -84,11 +84,14 @@
 
     let width = 0;
     let height = 0;
-    let inside = false;
+    let active = false;
+    let scale = 0;
+    let lit = false;
     let frame = 0;
     let lastDraw = 0;
     const pointer = { x: 0, y: 0 };
     const startedAt = performance.now();
+    const clock = () => (performance.now() - startedAt) / 1000;
 
     const resize = () => {
       const rect = visual.getBoundingClientRect();
@@ -102,11 +105,15 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
+    const clear = () => ctx.clearRect(0, 0, width, height);
+
     const draw = (time: number) => {
       if (!width || !height) return;
 
-      ctx.clearRect(0, 0, width, height);
-      if (!inside) return;
+      clear();
+
+      const lens = Math.min(width, height) * 0.2 * scale;
+      if (lens < 1.5) return;
 
       const cols = Math.round(clamp(width / 5.8, 64, 108));
       const cellW = width / cols;
@@ -114,8 +121,7 @@
       const cellH = height / rows;
       const cx = width / 2;
       const cy = height / 2;
-      const radius = Math.min(width, height) * 0.385;
-      const lens = Math.min(width, height) * 0.22;
+      const ballR = Math.min(width, height) * 0.385;
       const px = pointer.x;
       const py = pointer.y;
       const fontSize = Math.min(cellH * 1.02, cellW * 1.66);
@@ -149,11 +155,10 @@
           const fall = 1 - smoothstep(lens * 0.86, lens, lensDist);
           if (fall <= 0.02) continue;
 
-          const nx = (x - cx) / radius;
-          const ny = (y - cy) / radius;
+          const nx = (x - cx) / ballR;
+          const ny = (y - cy) / ballR;
           const dist = Math.hypot(nx, ny);
-
-          if (dist > 1.12) continue;
+          if (dist > 1.05) continue;
 
           const angle = Math.atan2(ny, nx);
           const wobble =
@@ -161,8 +166,6 @@
             0.055 * Math.sin(angle * 3 + time * 0.55) +
             0.04 * Math.sin(angle * 5 - time * 0.4) +
             0.025 * Math.sin(angle * 8 + time * 0.3);
-
-          if (dist > wobble) continue;
 
           const edge = dist / wobble;
           const z = Math.sqrt(Math.max(0, 1 - dist * dist));
@@ -187,18 +190,20 @@
           ctx.fillText(char, x, y);
         }
       }
+
+      ctx.globalCompositeOperation = 'destination-in';
+      const mask = ctx.createRadialGradient(cx, cy, ballR * 0.9, cx, cy, ballR * 1.03);
+      mask.addColorStop(0, 'rgba(0, 0, 0, 1)');
+      mask.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = mask;
+      ctx.fillRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'source-over';
     };
 
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
-      if (now - lastDraw < 40) return;
-      lastDraw = now;
-      draw((now - startedAt) / 1000);
-    };
-
-    const start = () => {
-      if (frame || reduced) return;
-      frame = requestAnimationFrame(tick);
+    const setLit = (next: boolean) => {
+      if (next === lit) return;
+      lit = next;
+      visual.classList.toggle('is-ascii', next);
     };
 
     const stop = () => {
@@ -206,42 +211,81 @@
       frame = 0;
     };
 
-    const setInside = (next: boolean) => {
-      if (next === inside) return;
-      inside = next;
-      visual.classList.toggle('is-ascii', next);
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      if (!lastDraw) lastDraw = now - 16;
+      const dt = Math.min(64, now - lastDraw);
+      if (dt < 16) return;
+      lastDraw = now;
 
-      if (next) {
-        resize();
-        draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
-        if (!reduced) start();
-      } else {
+      const target = active ? 1 : 0;
+      scale += (target - scale) * (1 - Math.exp(-dt / 80));
+      if (Math.abs(target - scale) < 0.012) scale = target;
+
+      if (!active && scale === 0) {
+        clear();
+        setLit(false);
         stop();
+        return;
+      }
+
+      setLit(true);
+      draw((now - startedAt) / 1000);
+    };
+
+    const start = () => {
+      if (frame || reduced) return;
+      lastDraw = 0;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const deactivate = () => {
+      active = false;
+      if (reduced) {
+        scale = 0;
+        clear();
+        setLit(false);
+      } else {
+        start();
       }
     };
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = visual.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
-      const next = Math.hypot(dx, dy) < rect.width * 0.46;
 
-      setInside(next);
+      if (Math.hypot(dx, dy) < rect.width * 0.4) {
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
 
-      if (inside) {
-        draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
-        lastDraw = performance.now();
+        if (!active) {
+          active = true;
+          if (reduced) {
+            scale = 1;
+            resize();
+            setLit(true);
+          } else {
+            start();
+          }
+        }
+
+        if (reduced) {
+          draw(0.8);
+        } else {
+          draw(clock());
+          lastDraw = performance.now();
+        }
+      } else if (active || scale > 0) {
+        deactivate();
       }
     };
 
-    const onLeave = () => setInside(false);
+    const onLeave = () => deactivate();
 
     const onResize = () => {
       resize();
-      if (inside) draw(reduced ? 0.8 : (performance.now() - startedAt) / 1000);
+      if (active || scale > 0) draw(reduced ? 0.8 : clock());
     };
 
     const resizeObserver = new ResizeObserver(onResize);
@@ -256,6 +300,9 @@
 
     asciiCleanup = () => {
       stop();
+      active = false;
+      scale = 0;
+      lit = false;
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onLeave);
@@ -286,9 +333,9 @@
 <style>
   .hero-visual {
     position: absolute;
-    top: 52%;
+    top: 50%;
     right: 1%;
-    width: clamp(360px, 32vw, 560px);
+    width: clamp(380px, 37vw, 620px);
     aspect-ratio: 1;
     transform: translateY(-50%);
     pointer-events: none;
@@ -356,9 +403,9 @@
 
   @media (max-width: 1023px) {
     .hero-visual {
-      top: 46%;
-      right: 1%;
-      width: clamp(270px, 34vw, 400px);
+      top: 40%;
+      right: 0;
+      width: clamp(280px, 35vw, 450px);
     }
   }
 
@@ -366,7 +413,7 @@
     .hero-visual {
       top: 30%;
       right: 0;
-      width: clamp(240px, 64vw, 380px);
+      width: clamp(250px, 68vw, 360px);
     }
 
     .hero-poster {
