@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { site } = Astro.props;
+const lastName = site.name.split(' ').slice(1).join(' ');
 ---
 
 <section class="hero" id="top">
@@ -16,21 +17,23 @@ const { site } = Astro.props;
     <div class="hero-top">
       <p class="hero-status">
         <span class="status-dot" aria-hidden="true"></span>
-        {site.role} — {site.city}, PT
+        {site.role} — {site.city}
       </p>
       <p class="hero-index">Portfolio / 2026</p>
     </div>
 
     <h1 class="hero-title" id="hero-title">
-      <span class="hero-word display" data-reveal>Elias</span>
-      <span class="hero-word hero-word--accent display" data-reveal data-reveal-delay="140">Vane</span>
+      <span class="hero-word display" data-reveal>{site.firstName}</span>
+      <span class="hero-word hero-word--accent display" data-reveal data-reveal-delay="140">
+        {lastName}
+      </span>
     </h1>
 
     <div class="hero-bottom">
       <p class="hero-lede" data-reveal data-reveal-delay="240">
         <span class="hero-tagline">{site.tagline}</span>
-        Independent creative developer building expressive, motion-led interfaces for studios and
-        founders.
+        A 10th grade student building things with code, tinkering with hardware, and dreaming of
+        mechatronics and astronautical engineering.
       </p>
 
       <a class="hero-scroll" href="#statement">

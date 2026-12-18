@@ -1,17 +1,17 @@
 import type { SiteSettings } from '../types';
 
 export const site: SiteSettings = {
-  name: 'Elias Vane',
-  firstName: 'Elias',
-  role: 'Creative Developer',
-  tagline: 'Interfaces with a pulse.',
+  name: 'Abhay Vinod',
+  firstName: 'Abhay',
+  role: '10th Grade Student • Aspiring Mechatronics Engineer',
+  tagline: 'life to code',
   description:
-    'Elias Vane is an independent creative developer in Lisbon building expressive, motion-led interfaces where typography, design and code meet.',
-  email: 'hello@eliasvane.dev',
-  location: 'Lisbon, Portugal',
-  city: 'Lisbon',
-  timezone: 'Europe/Lisbon',
-  availability: 'Booking select projects — Q1 2027',
+    'Abhay Vinod is a 10th grade student at IISJed in KSA, originally from India. He writes code, tinkers with hardware, and dreams of mechatronics and astronautical engineering.',
+  email: 'abhay.ayilliath@gmail.com',
+  location: 'KSA (from India)',
+  city: 'KSA',
+  timezone: 'Asia/Riyadh',
+  availability: 'Not available for hire — student projects only',
   url: 'https://elias-vane.vercel.app',
   nav: [
     { label: 'Work', href: '/work' },
@@ -19,9 +19,8 @@ export const site: SiteSettings = {
     { label: 'Contact', href: '/contact' },
   ],
   socials: [
-    { label: 'Instagram', handle: '@eliasvane', href: 'https://instagram.com/eliasvane' },
-    { label: 'GitHub', handle: '/eliasvane', href: 'https://github.com/eliasvane' },
-    { label: 'Are.na', handle: '/elias-vane', href: 'https://are.na/elias-vane' },
-    { label: 'LinkedIn', handle: '/in/eliasvane', href: 'https://linkedin.com/in/eliasvane' },
+    { label: 'GitHub', handle: '/abhayvinod', href: 'https://github.com/abhayvinod' },
+    { label: 'Instagram', handle: '@abhay.vinod', href: 'https://instagram.com/abhay.vinod' },
+    { label: 'LinkedIn', handle: '/in/abhayvinod', href: 'https://linkedin.com/in/abhayvinod' },
   ],
 };

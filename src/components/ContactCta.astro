@@ -45,7 +45,7 @@ const { site } = Astro.props;
         <p class="label">Studio</p>
         <p class="cta-text">
           {site.location}<br />
-          <span data-local-time>Lisbon --:--</span>
+          <span data-local-time data-city={site.city}>{site.city} --:--</span>
         </p>
         <p class="cta-text cta-text--muted">
           Best reached by email. I reply within two working days.

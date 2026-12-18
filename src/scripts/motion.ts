@@ -364,7 +364,7 @@ function initTime() {
   if (!elements.length) return;
 
   const formatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Lisbon',
+    timeZone: 'Asia/Riyadh',
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -373,7 +373,7 @@ function initTime() {
   const update = () => {
     const value = formatter.format(new Date());
     elements.forEach((element) => {
-      element.textContent = `Lisbon ${value}`;
+      element.textContent = `${element.dataset.city ?? 'KSA'} ${value}`;
     });
   };
 
