@@ -16,7 +16,7 @@ export const mediaSchema = z.object({
   caption: z.string().optional(),
 });
 
-export const disciplineSchema = z.enum(['web', 'brand', 'motion', '3d']);
+export const disciplineSchema = z.enum(['hardware', 'software', 'web', 'brand', 'motion', '3d']);
 
 export const navItemSchema = z.object({
   label: z.string(),

@@ -3,10 +3,10 @@ import type { SiteSettings } from '../types';
 export const site: SiteSettings = {
   name: 'Abhay Vinod',
   firstName: 'Abhay',
-  role: '10th Grade Student • Aspiring Mechatronics Engineer',
+  role: '10th Grade Student • Aspiring Mechatronics & Astronautical Engineer',
   tagline: 'life to code',
   description:
-    'Abhay Vinod is a 10th grade student at IISJed in KSA, originally from India. He writes code, tinkers with hardware, and dreams of mechatronics and astronautical engineering.',
+    'Abhay Vinod is a 10th grade student at IISJed in KSA, originally from India. He is a hardware specialist at his school IT Club, builds robots and apps, and dreams of mechatronics and astronautical engineering.',
   email: 'abhay.ayilliath@gmail.com',
   location: 'KSA (from India)',
   city: 'KSA',

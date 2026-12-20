@@ -8,10 +8,14 @@ const OUT = 'public';
 const fontBase = `${BASE}/node_modules/@fontsource`;
 
 const projects = [
-  { slug: 'verdant', title: 'Verdant', year: '2025', summary: 'A living identity for a botanical research studio.' },
-  { slug: 'tidal', title: 'Tidal', year: '2025', summary: 'A generative archive of a coastline in motion.' },
-  { slug: 'atlas', title: 'Atlas', year: '2024', summary: 'A design system for a maps and field-data platform.' },
-  { slug: 'nocturne', title: 'Nocturne', year: '2023', summary: 'An editorial home for a late-night music label.' },
+  { slug: 'it-club', title: 'IT Club', year: '2025 — 2026', summary: 'Hardware specialist at the school IT Club — building robots, gadgets and tools with the team.', cover: 'verdant' },
+  { slug: 'lunar-rover', title: 'Lunar Rover', year: '2025', summary: 'A hand-gesture-controlled lunar rover with ultrasonic radar, terrain mapping and a custom test terrain.', cover: 'tidal' },
+  { slug: 'ormyn', title: 'Ormyn', year: '2026', summary: 'A Windows Dynamic Island-style app — my main solo build.', cover: 'nocturne' },
+  { slug: 'pinger', title: 'Pinger', year: '2025', summary: 'An MQTT pager that buzzes a friend to come play — and confirms when they get it.', cover: 'atlas' },
+  { slug: 'arduino-kit-series', title: 'Arduino Kit Series', year: '2026', summary: 'A GitHub and Instagram series teaching beginners to learn with their Arduino kit.', cover: 'verdant' },
+  { slug: 'flappy-bird', title: 'Flappy Bird Arcade', year: '2025', summary: 'An Arduino-powered Flappy Bird arcade game you can hold in your hand.', cover: 'tidal' },
+  { slug: 'handtracker', title: 'Handtracker', year: '2025', summary: 'A MediaPipe hand-tracking prototype that grew into the lunar rover.', cover: 'nocturne' },
+  { slug: 'small-experiments', title: 'Small Experiments', year: '2024 — 2026', summary: 'Useless Password, Storage Sense and small school tools.', cover: 'atlas' },
 ];
 
 await mkdir(`${OUT}/og`, { recursive: true });
@@ -101,11 +105,11 @@ function siteCard() {
   </style></head><body>
     <div class="stage">
       <div class="aura"></div><div class="rim"></div>
-      <div class="brand"><span class="mark">EV</span> Elias Vane</div>
+      <div class="brand"><span class="mark">AV</span> Abhay Vinod</div>
       <div class="content">
-        <div class="eyebrow">Creative developer — Lisbon, PT</div>
-        <h1 class="title display">Elias <span>Vane</span></h1>
-        <p class="lede"><strong>Interfaces with a pulse.</strong><br>Independent creative developer building expressive, motion-led interfaces from Lisbon.</p>
+        <div class="eyebrow">10th grade builder — KSA</div>
+        <h1 class="title display">Abhay <span>Vinod</span></h1>
+        <p class="lede"><strong>life to code.</strong><br>A 10th grade student building robots and apps, dreaming of mechatronics and astronautical engineering.</p>
       </div>
       <div class="footer"><span>elias-vane.vercel.app</span><span>Portfolio / 2026</span></div>
     </div>
@@ -132,9 +136,9 @@ function projectCard(project) {
     .summary { margin-top: 22px; font-size: 23px; line-height: 1.45; color: rgba(242, 237, 226, 0.82); max-width: 24ch; }
     .brand, .footer { z-index: 2; }
   </style></head><body>
-    <img class="shot" src="${BASE}/src/assets/work/${project.slug}/cover.jpg" alt="">
+    <img class="shot" src="${BASE}/src/assets/work/${project.cover}/cover.jpg" alt="">
     <div class="scrim"></div>
-    <div class="brand"><span class="mark">EV</span> Elias Vane</div>
+    <div class="brand"><span class="mark">AV</span> Abhay Vinod</div>
     <div class="content">
       <div class="eyebrow">${project.year} — Case study</div>
       <h1 class="title display">${project.title}</h1>

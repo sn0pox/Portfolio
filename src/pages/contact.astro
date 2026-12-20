@@ -5,21 +5,21 @@ import { content } from '../lib/content';
 const site = await content.getSite();
 
 const details = [
-  'A sentence or two about the project',
-  'The timeline you have in mind',
-  'A budget range',
-  'Links to anything that already exists',
+  'What you’d like to talk about',
+  'Questions about a project or the Arduino series',
+  'Feedback or ideas',
+  'Links to anything you want to share',
 ];
 ---
 
 <BaseLayout
   title="Contact"
-  description="Start a project with Abhay Vinod — 10th grade student in KSA. Available for student projects."
+  description="Get in touch with Abhay Vinod — 10th grade student at IISJed, KSA. Student projects and ideas welcome."
 >
   <header class="contact-head">
     <div class="container">
       <p class="label eyebrow" data-reveal>Contact — {new Date().getFullYear()}</p>
-      <h1 class="contact-title display" data-split>Let’s make something that moves.</h1>
+      <h1 class="contact-title display" data-split>Let’s talk code, robots or anything in between.</h1>
       <a
         class="contact-email display-serif"
         href={`mailto:${site.email}`}
@@ -30,8 +30,8 @@ const details = [
         {site.email}
       </a>
       <p class="contact-note" data-reveal data-reveal-delay="240">
-        One pair of hands, a small number of projects at a time. If the fit is right, I’ll reply
-        within two working days with next steps.
+        I’m a student, so email is the best way to reach me. If you want to talk about a project,
+        the Arduino series, or just say hi — I’ll get back to you when school lets me.
       </p>
     </div>
   </header>
@@ -72,15 +72,14 @@ const details = [
           {site.availability}
         </p>
         <p class="contact-text contact-text--muted">
-          Remote by default, in person when it helps. Working across Europe and the UK.
+          Student in KSA, originally from India. Always up for a good project or a hard question.
         </p>
       </div>
     </div>
 
     <div class="container contact-foot">
       <p class="contact-footnote">
-        For urgent things, email is still the fastest route. For everything else, a slow, considered
-        note is very welcome.
+        Email is the fastest route. For everything else, a slow, considered note is very welcome.
       </p>
     </div>
   </section>

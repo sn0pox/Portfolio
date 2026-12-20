@@ -2,16 +2,16 @@ import type { About } from '../types';
 import portrait from '../../../assets/about/portrait.jpg';
 
 export const about: About = {
-  headline: 'A student building things with code.',
+  headline: 'A student who builds things that move.',
   intro:
-    'I’m Abhay — a 10th grade student at IISJed in KSA, originally from India. I write code, tinker with hardware, and dream of building robots and rockets.',
+    'I’m Abhay — a 10th grade student at IISJed in KSA, originally from India. I’m a hardware specialist at my school IT Club, build robots and apps, and dream of mechatronics and astronautical engineering.',
   bio: [
-    "I'm in 10th grade at IISJed, and most of my free time goes into learning to code and taking things apart to see how they work. I'm fascinated by anything that moves — robots, drones, spacecraft.",
-    'Right now I’m picking up Python and Arduino, messing with small electronics projects, and building this portfolio from scratch. I want to study mechatronics or astronautical engineering after school.',
-    'When I’m not at a screen, I’m usually reading about space, building LEGO Technic models, or watching rockets launch. Big dreams, small beginnings.',
+    'I’m in 10th grade at IISJed, and most of my free time goes into building things — hardware, software, and the messy space in between. At the school IT Club I’m a well-known member and one of the hardware specialists, which mostly means I’m the one with a soldering iron and a multimeter nearby.',
+    'My projects range from a hand-gesture lunar rover with its own test terrain and PyQt control app, to an Arduino Flappy Bird arcade game, an MQTT pager and a series of GitHub repos teaching beginners to use their Arduino kit. My highlight is Ormyn, a Windows Dynamic Island-style app I’m building solo — with plans for AI control and a Termux phone monitor.',
+    'Outside electronics and computers, I enter as many maths, science and critical-thinking competitions as I can — like the NOF Olympiad and local school events. I sing in my school music club, cook for my family regularly, and I’m an up-and-coming hobby photographer and editor.',
   ],
   portrait,
-  portraitAlt: 'Abhay Vinod — student and aspiring engineer',
+  portraitAlt: 'Abhay Vinod — student, builder and aspiring engineer',
   timeline: [
     {
       year: '2014',
@@ -32,18 +32,42 @@ export const about: About = {
       note: 'First Python scripts and Arduino sketches.',
     },
     {
+      year: '2025',
+      title: 'IT Club — hardware specialist',
+      org: 'IISJed',
+      note: 'Rovers, arcades, pagers and a lot of wiring.',
+    },
+    {
       year: '2026',
       title: '10th grade',
       org: 'IISJed, KSA',
-      note: 'Building this portfolio, dreaming of mechatronics.',
+      note: 'Building Ormyn, the Arduino kit series and this portfolio.',
     },
   ],
-  tools: ['Python', 'Arduino', 'HTML/CSS', 'JavaScript', 'Figma', 'Tinkercad'],
-  recognition: [],
+  tools: [
+    'Python',
+    'PyQt',
+    'MediaPipe',
+    'Arduino',
+    'ESP32',
+    'ESP-NOW',
+    'MQTT',
+    'GitHub',
+    'HTML/CSS',
+    'JavaScript',
+    'Figma',
+    'Tinkercad',
+  ],
+  recognition: [
+    'NOF Olympiad — participant',
+    'Local maths, science & critical-thinking competitions',
+    'School Music Club — vocalist',
+    'Hobby photographer & editor',
+  ],
   stats: [
     { value: '10', label: 'Grade' },
+    { value: '10+', label: 'Projects built' },
+    { value: '01', label: 'IT Club hardware specialist' },
     { value: '02', label: 'Years coding' },
-    { value: '00', label: 'Rockets built (so far)' },
-    { value: '01', label: 'Portfolio' },
   ],
 };

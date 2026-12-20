@@ -48,17 +48,18 @@ const { site } = Astro.props;
           <span data-local-time data-city={site.city}>{site.city} --:--</span>
         </p>
         <p class="cta-text cta-text--muted">
-          Best reached by email. I reply within two working days.
+          Best reached by email. I reply when school lets me.
         </p>
       </div>
 
       <div class="cta-block" data-reveal data-reveal-delay="200">
         <p class="label">Start here</p>
         <p class="cta-text">
-          A short note about the project, the timeline and the budget is enough to begin.
+          A short note about a project, a question about the Arduino series, or just a hello is
+          enough to begin.
         </p>
-        <a class="btn btn--solid" href={`mailto:${site.email}?subject=Project%20enquiry`} data-magnetic>
-          Send a brief
+        <a class="btn btn--solid" href={`mailto:${site.email}?subject=Hello%20Abhay`} data-magnetic>
+          Say hi
           <span aria-hidden="true">↗</span>
         </a>
       </div>

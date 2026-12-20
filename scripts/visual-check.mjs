@@ -95,9 +95,9 @@ await capture('about-timeline', '/about', { width: 1440, height: 900 }, scrollTo
 await capture('about-mobile', '/about', { width: 390, height: 844 });
 await capture('contact-desktop', '/contact', { width: 1440, height: 900 });
 await capture('contact-mobile', '/contact', { width: 390, height: 844 });
-await capture('case-desktop', '/work/verdant', { width: 1440, height: 900 });
-await capture('case-body', '/work/verdant', { width: 1440, height: 900 }, scrollTo('.case-body'));
-await capture('case-mobile', '/work/verdant', { width: 390, height: 844 });
+await capture('case-desktop', '/work/lunar-rover', { width: 1440, height: 900 });
+await capture('case-body', '/work/lunar-rover', { width: 1440, height: 900 }, scrollTo('.case-body'));
+await capture('case-mobile', '/work/lunar-rover', { width: 390, height: 844 });
 await capture('notfound', '/nope', { width: 1440, height: 900 });
 
 await browser.close();

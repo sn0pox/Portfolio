@@ -1,4 +1,4 @@
-# Elias Vane — Portfolio
+# Abhay Vinod — Portfolio
 
 An editorial portfolio for a creative developer: calligraphic display type, an ink-and-bone palette
 with a signal-red accent, and a liquid ember blob rendered in WebGL. Built with Astro, shipped as
