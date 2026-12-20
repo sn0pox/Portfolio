@@ -8,7 +8,8 @@ export const about: About = {
   bio: [
     'I’m in 10th grade at IISJed, and most of my free time goes into building things — hardware, software, and the messy space in between. At the school IT Club I’m a well-known member and one of the hardware specialists, which mostly means I’m the one with a soldering iron and a multimeter nearby.',
     'My projects range from a hand-gesture lunar rover with its own test terrain and PyQt control app, to an Arduino Flappy Bird arcade game, an MQTT pager and a series of GitHub repos teaching beginners to use their Arduino kit. My highlight is Ormyn, a Windows Dynamic Island-style app I’m building solo — with plans for AI control and a Termux phone monitor.',
-    'Outside electronics and computers, I enter as many maths, science and critical-thinking competitions as I can — like the NOF Olympiad and local school events. I sing in my school music club, cook for my family regularly, and I’m an up-and-coming hobby photographer and editor.',
+    'Outside electronics and computers, I enter as many maths, science and critical-thinking competitions as I can — like the NOF Olympiad and local school events. I also speak in debates and speeches at school competitions, sing in my school music club, cook for my family regularly, and I’m an up-and-coming hobby photographer and editor.',
+    'Right now I’m also writing an article for ThePrint about how people talk to AI when they’re struggling emotionally — choosing it over other people or a therapist because they fear being judged.',
   ],
   portrait,
   portraitAlt: 'Abhay Vinod — student, builder and aspiring engineer',
@@ -60,7 +61,9 @@ export const about: About = {
   ],
   recognition: [
     'NOF Olympiad — participant',
+    'School debates & speeches — competitor',
     'Local maths, science & critical-thinking competitions',
+    'ThePrint — article in progress',
     'School Music Club — vocalist',
     'Hobby photographer & editor',
   ],
