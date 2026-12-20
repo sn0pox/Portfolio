@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://elias-vane.vercel.app',
+  site: 'https://abhay-vinod.vercel.app',
   integrations: [react(), sitemap()],
   prefetch: true,
   vite: {

@@ -12,7 +12,7 @@ export const site: SiteSettings = {
   city: 'KSA',
   timezone: 'Asia/Riyadh',
   availability: 'Not available for hire — student projects only',
-  url: 'https://elias-vane.vercel.app',
+  url: 'https://abhay-vinod.vercel.app',
   nav: [
     { label: 'Work', href: '/work' },
     { label: 'About', href: '/about' },
