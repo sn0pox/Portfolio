@@ -91,7 +91,8 @@ await capture('home-footer', '/', { width: 1440, height: 900 }, async (page) => 
 await capture('work-desktop', '/work', { width: 1440, height: 900 });
 await capture('work-mobile', '/work', { width: 390, height: 844 });
 await capture('about-desktop', '/about', { width: 1440, height: 900 });
-await capture('about-timeline', '/about', { width: 1440, height: 900 }, scrollTo('.timeline'));
+await capture('about-stats', '/about', { width: 1440, height: 900 }, scrollTo('.about-stats', 120), 2400);
+await capture('about-roadmap', '/about', { width: 1440, height: 900 }, scrollTo('.roadmap'), 2400);
 await capture('about-mobile', '/about', { width: 390, height: 844 });
 await capture('contact-desktop', '/contact', { width: 1440, height: 900 });
 await capture('contact-mobile', '/contact', { width: 390, height: 844 });

@@ -1,0 +1,182 @@
+.roadmap-wrap {
+  --year-col: clamp(7.5rem, 14vw, 11.5rem);
+  --node-col: 2.75rem;
+  --col-gap: clamp(1rem, 2.4vw, 2rem);
+  position: relative;
+}
+
+.roadmap-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--year-col) + var(--col-gap) + var(--node-col) / 2);
+  width: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text) 18%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.roadmap-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-amber);
+  transform-origin: top center;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-amber) 45%, transparent);
+}
+
+.roadmap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roadmap-stop {
+  display: grid;
+  grid-template-columns: var(--year-col) var(--node-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding-block: clamp(1.8rem, 4vw, 2.8rem);
+  border-top: 1px solid var(--line);
+}
+
+.roadmap-stop:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.js .roadmap-stop {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js .roadmap-stop.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.95s var(--ease-out),
+    transform 1.05s var(--ease-out);
+}
+
+.roadmap-year {
+  display: block;
+  padding-top: 0.1em;
+  font-family: var(--font-mono);
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  line-height: 1;
+  color: var(--color-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.roadmap-node {
+  position: relative;
+  z-index: 1;
+  display: block;
+  justify-self: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.55rem;
+  border: 2px solid var(--color-amber);
+  border-radius: 999px;
+  background: var(--color-abyss);
+  box-shadow: 0 0 0 5px var(--color-abyss);
+  transition:
+    background-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.roadmap-stop.is-in .roadmap-node {
+  background: var(--color-amber);
+  box-shadow:
+    0 0 0 5px var(--color-abyss),
+    0 0 18px color-mix(in srgb, var(--color-amber) 55%, transparent);
+  transition-delay: 0.25s;
+}
+
+.roadmap-card {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 56ch;
+}
+
+.roadmap-step {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+}
+
+.roadmap-role {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  color: var(--color-bone);
+}
+
+.roadmap-org {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+.roadmap-note {
+  max-width: 50ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+@media (max-width: 720px) {
+  .roadmap-wrap {
+    --year-col: 0rem;
+    --node-col: 1.75rem;
+    --col-gap: 0.85rem;
+  }
+
+  .roadmap-rail {
+    left: calc(var(--node-col) / 2);
+  }
+
+  .roadmap-stop {
+    grid-template-columns: var(--node-col) minmax(0, 1fr);
+    row-gap: 0.75rem;
+    padding-block: 1.8rem;
+  }
+
+  .roadmap-year {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+  }
+
+  .roadmap-node {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0.55rem;
+  }
+
+  .roadmap-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .roadmap-stop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .roadmap-node,
+  .roadmap-stop.is-in .roadmap-node {
+    background: var(--color-amber);
+    box-shadow: 0 0 0 5px var(--color-abyss);
+    transition: none;
+  }
+}

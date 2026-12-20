@@ -9,9 +9,11 @@ modules, the name, and the links, and it is ready for a real person.
 
 ## Stack
 
-- **Astro 7** — static output, file-based routing, React available for islands
+- **Astro 7** — static output, file-based routing, React islands for counters and the roadmap
 - **TypeScript** (strict) — typed content models validated with Zod in development
 - **Tailwind v4** via `@tailwindcss/vite` plus a hand-written token layer in `src/styles/global.css`
+- **anime.js** — odometer digit rolls for the stats and roadmap years
+- **Motion (motion.dev)** — scroll-linked roadmap rail progress, in-view triggers and hover springs
 - **GSAP + ScrollTrigger** — reveals, split text, pinned gallery
 - **Lenis** — smooth scrolling (disabled under `prefers-reduced-motion`)
 - **Three.js** — the hero blob, lazily imported so text pages ship no WebGL code
@@ -51,7 +53,7 @@ The screenshot scripts use `playwright-core` with your locally installed Chrome.
 ```
 src/
   assets/            Project, gallery and portrait images (optimised by Astro)
-  components/        Nav, Hero, HeroVisual, FieldNotes, ContactCta, Footer, ...
+  components/        Nav, Hero, HeroVisual, Odometer, Stats, Roadmap, FieldNotes, ContactCta, Footer, ...
   layouts/           BaseLayout (head, metadata, ClientRouter, skip link)
   lib/
     content/         ContentRepository boundary
@@ -74,7 +76,7 @@ scripts/             Visual QA, automated QA, OG + poster generation
 All copy lives in `src/lib/content/local/`:
 
 - `site.ts` — name, role, tagline, email, location, availability, navigation, social links
-- `projects.ts` — four project records (slug, title, year, disciplines, summary, credits, images)
+- `projects.ts` — eight project records (slug, title, year, disciplines, summary, credits, images)
 - `about.ts` — biography, timeline, capabilities
 - `gallery.ts` — field-notes gallery items
 

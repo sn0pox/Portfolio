@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCta from '../components/ContactCta.astro';
+import Roadmap from '../components/Roadmap';
+import Stats from '../components/Stats';
 import { content } from '../lib/content';
 
 const site = await content.getSite();
@@ -52,39 +54,24 @@ const about = await content.getAbout();
   </section>
 
   <section class="about-stats">
-    <div class="container stats-grid">
-      {
-        about.stats.map((stat, index) => (
-          <div class="stat" data-reveal data-reveal-delay={index * 70}>
-            <span class="stat-value">{stat.value}</span>
-            <span class="stat-label">{stat.label}</span>
-          </div>
-        ))
-      }
+    <div class="container">
+      <Stats stats={about.stats} variant="about" client:visible />
     </div>
   </section>
 
-  <section class="timeline section">
+  <section class="roadmap section" id="roadmap">
     <div class="container">
-      <div class="timeline-head">
-        <p class="label eyebrow" data-reveal>Path</p>
-        <h2 class="timeline-title display-serif" data-split>A short history.</h2>
+      <div class="roadmap-head">
+        <div>
+          <p class="label eyebrow" data-reveal>Roadmap</p>
+          <h2 class="roadmap-title display-serif" data-split>The road so far.</h2>
+        </div>
+        <p class="roadmap-intro" data-reveal data-reveal-delay="120">
+          From a classroom in India to rovers and apps in Riyadh — a few stops on the way.
+        </p>
       </div>
 
-      <ol class="timeline-list">
-        {
-          about.timeline.map((entry) => (
-            <li class="timeline-item" data-reveal>
-              <span class="timeline-year">{entry.year}</span>
-              <div class="timeline-body">
-                <h3 class="timeline-role">{entry.title}</h3>
-                <p class="timeline-org">{entry.org}</p>
-                {entry.note && <p class="timeline-note">{entry.note}</p>}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <Roadmap entries={about.timeline} client:visible />
     </div>
   </section>
 
@@ -217,94 +204,27 @@ const about = await content.getAbout();
     color: var(--color-amber);
   }
 
-  .stats-grid {
+  .roadmap-head {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem 1rem;
-  }
-
-  .stat {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .stat-value {
-    font-family: var(--font-mono);
-    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
-    line-height: 1;
-    color: var(--color-amber);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-text);
-  }
-
-  .timeline-head {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
 
-  .timeline-title {
+  .roadmap-title {
     margin-top: 0.9rem;
     font-size: clamp(2.6rem, 6vw, 5.4rem);
+    line-height: 0.98;
     color: var(--color-bone);
   }
 
-  .timeline-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 0.3fr 1fr;
-    gap: clamp(1rem, 4vw, 4rem);
-    padding-block: clamp(1.4rem, 3vw, 2.2rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .timeline-item:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .timeline-year {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--color-amber);
-  }
-
-  .timeline-body {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 0.5rem 2rem;
-    align-items: baseline;
-  }
-
-  .timeline-role {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: var(--step-1);
-    color: var(--color-bone);
-  }
-
-  .timeline-org {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: color-mix(in srgb, var(--color-text) 80%, transparent);
-  }
-
-  .timeline-note {
-    grid-column: 1 / -1;
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  .roadmap-intro {
+    max-width: 34ch;
+    padding-bottom: 0.4rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
   .toolbelt {
@@ -384,12 +304,10 @@ const about = await content.getAbout();
       aspect-ratio: 5 / 4;
     }
 
-    .stats-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .timeline-body {
+    .roadmap-head {
       grid-template-columns: 1fr;
+      align-items: start;
+      gap: 1.2rem;
     }
 
     .toolbelt-head {
@@ -398,13 +316,6 @@ const about = await content.getAbout();
 
     .recognition-list {
       grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .timeline-item {
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
     }
   }
 </style>

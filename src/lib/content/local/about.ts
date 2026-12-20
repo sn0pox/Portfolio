@@ -21,28 +21,22 @@ export const about: About = {
       note: 'Early curiosity for how things work.',
     },
     {
-      year: '2022',
+      year: '2019',
       title: 'Joined IISJed',
       org: 'KSA',
       note: 'New school, new friends, new interests.',
     },
     {
-      year: '2024',
+      year: '2021',
       title: 'Started coding',
       org: 'Home',
-      note: 'First Python scripts and Arduino sketches.',
-    },
-    {
-      year: '2025',
-      title: 'IT Club — hardware specialist',
-      org: 'IISJed',
-      note: 'Rovers, arcades, pagers and a lot of wiring.',
+      note: 'First Python scripts and Arduino sketches — mostly during lockdown.',
     },
     {
       year: '2026',
-      title: '10th grade',
+      title: 'IT Club hardware specialist & 10th grade',
       org: 'IISJed, KSA',
-      note: 'Building Ormyn, the Arduino kit series and this portfolio.',
+      note: 'Rovers, arcades, pagers and a lot of wiring — plus Ormyn, the Arduino kit series and this portfolio.',
     },
   ],
   tools: [
@@ -70,7 +64,7 @@ export const about: About = {
   stats: [
     { value: '10', label: 'Grade' },
     { value: '10+', label: 'Projects built' },
-    { value: '01', label: 'IT Club hardware specialist' },
-    { value: '02', label: 'Years coding' },
+    { value: '03', label: 'Years coding & counting' },
+    { value: '12', label: 'Tools in the kit' },
   ],
 };
