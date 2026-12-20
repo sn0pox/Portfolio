@@ -32,6 +32,7 @@ export const socialSchema = z.object({
 export const siteSchema = z.object({
   name: z.string(),
   firstName: z.string(),
+  codename: z.string(),
   role: z.string(),
   tagline: z.string(),
   description: z.string(),
@@ -39,7 +40,6 @@ export const siteSchema = z.object({
   location: z.string(),
   city: z.string(),
   timezone: z.string(),
-  availability: z.string(),
   url: z.url(),
   nav: z.array(navItemSchema),
   socials: z.array(socialSchema),
@@ -48,6 +48,7 @@ export const siteSchema = z.object({
 export const projectSchema = z.object({
   slug: z.string(),
   title: z.string(),
+  subtitle: z.string().optional(),
   year: z.string(),
   client: z.string(),
   role: z.string(),

@@ -34,7 +34,10 @@ const number = String(index + 1).padStart(2, '0');
   </div>
 
   <div class="project-meta">
-    <h3 class="project-title display-serif">{project.title}</h3>
+    <h3 class="project-title display-serif">
+      {project.title}
+      {project.subtitle && <span class="project-subtitle">{project.subtitle}</span>}
+    </h3>
     <span class="project-year">{project.year}</span>
   </div>
 
@@ -107,6 +110,16 @@ const number = String(index + 1).padStart(2, '0');
     font-size: clamp(2.1rem, 4.4vw, 3.8rem);
     color: var(--color-mist);
     transition: color 0.5s var(--ease-out);
+  }
+
+  .project-subtitle {
+    display: inline-block;
+    margin-left: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
+    vertical-align: baseline;
   }
 
   .project:hover .project-title {

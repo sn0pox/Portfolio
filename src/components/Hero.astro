@@ -27,6 +27,7 @@ const lastName = site.name.split(' ').slice(1).join(' ');
       <span class="hero-word hero-word--accent display" data-reveal data-reveal-delay="140">
         {lastName}
       </span>
+      <span class="hero-codename" data-reveal data-reveal-delay="220">{site.codename}</span>
     </h1>
 
     <div class="hero-bottom">
@@ -136,6 +137,20 @@ const lastName = site.name.split(' ').slice(1).join(' ');
     text-shadow:
       0 0 80px color-mix(in srgb, var(--color-ink) 65%, transparent),
       0 0 24px color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+
+  .hero-codename {
+    display: inline-block;
+    align-self: flex-end;
+    margin-bottom: 0.55rem;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 0.85vw, 0.78rem);
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+    line-height: 1;
   }
 
   .hero-bottom {

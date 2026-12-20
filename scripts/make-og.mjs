@@ -9,12 +9,12 @@ const fontBase = `${BASE}/node_modules/@fontsource`;
 
 const projects = [
   { slug: 'it-club', title: 'IT Club', year: '2025 — 2026', summary: 'Hardware specialist at the school IT Club — building robots, gadgets and tools with the team.', cover: 'verdant' },
-  { slug: 'lunar-rover', title: 'Lunar Rover', year: '2025', summary: 'A hand-gesture-controlled lunar rover with ultrasonic radar, terrain mapping and a custom test terrain.', cover: 'tidal' },
+  { slug: 'manus-ad-lunam', title: 'Manus Ad Lunam', subtitle: 'hand to the moon', year: '2025', summary: 'A hand-gesture-controlled lunar rover with ultrasonic radar, terrain mapping and a custom test terrain.', cover: 'tidal' },
   { slug: 'ormyn', title: 'Ormyn', year: '2026', summary: 'A Windows Dynamic Island-style app — my main solo build.', cover: 'nocturne' },
   { slug: 'pinger', title: 'Pinger', year: '2025', summary: 'An MQTT pager that buzzes a friend to come play — and confirms when they get it.', cover: 'atlas' },
   { slug: 'arduino-kit-series', title: 'Arduino Kit Series', year: '2026', summary: 'A GitHub and Instagram series teaching beginners to learn with their Arduino kit.', cover: 'verdant' },
   { slug: 'flappy-bird', title: 'Flappy Bird Arcade', year: '2025', summary: 'An Arduino-powered Flappy Bird arcade game you can hold in your hand.', cover: 'tidal' },
-  { slug: 'handtracker', title: 'Handtracker', year: '2025', summary: 'A MediaPipe hand-tracking prototype that grew into the lunar rover.', cover: 'nocturne' },
+  { slug: 'handtracker', title: 'Handtracker', year: '2025', summary: 'A MediaPipe hand-tracking prototype that grew into Manus Ad Lunam.', cover: 'nocturne' },
   { slug: 'small-experiments', title: 'Small Experiments', year: '2024 — 2026', summary: 'Useless Password, Storage Sense and small school tools.', cover: 'atlas' },
 ];
 
@@ -71,6 +71,7 @@ const shared = `
     display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
     border: 1px solid rgba(185, 178, 166, 0.4); font-size: 11px; letter-spacing: 0.06em;
   }
+  .codename { margin-left: 8px; color: rgba(185, 178, 166, 0.62); letter-spacing: 0.12em; text-transform: none; }
   .footer {
     position: absolute; left: 64px; right: 64px; bottom: 40px;
     display: flex; justify-content: space-between; align-items: baseline;
@@ -105,7 +106,7 @@ function siteCard() {
   </style></head><body>
     <div class="stage">
       <div class="aura"></div><div class="rim"></div>
-      <div class="brand"><span class="mark">AV</span> Abhay Vinod</div>
+      <div class="brand"><span class="mark">AV</span> Abhay Vinod <span class="codename">SnOpOx</span></div>
       <div class="content">
         <div class="eyebrow">10th grade builder — KSA</div>
         <h1 class="title display">Abhay <span>Vinod</span></h1>
@@ -132,16 +133,18 @@ function projectCard(project) {
         rgba(21, 21, 23, 0.22);
     }
     .content { position: absolute; left: 64px; bottom: 112px; right: 220px; }
-    .title { font-size: 168px; color: #f2ede2; margin: 22px 0 0; }
+    .title { font-size: ${project.title.length > 12 ? 112 : 168}px; color: #f2ede2; margin: 22px 0 0; }
+    .subtitle { margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.14em; color: rgba(185, 178, 166, 0.72); }
     .summary { margin-top: 22px; font-size: 23px; line-height: 1.45; color: rgba(242, 237, 226, 0.82); max-width: 24ch; }
     .brand, .footer { z-index: 2; }
   </style></head><body>
     <img class="shot" src="${BASE}/src/assets/work/${project.cover}/cover.jpg" alt="">
     <div class="scrim"></div>
-    <div class="brand"><span class="mark">AV</span> Abhay Vinod</div>
+    <div class="brand"><span class="mark">AV</span> Abhay Vinod <span class="codename">SnOpOx</span></div>
     <div class="content">
       <div class="eyebrow">${project.year} — Case study</div>
       <h1 class="title display">${project.title}</h1>
+      ${project.subtitle ? `<div class="subtitle">${project.subtitle}</div>` : ''}
       <p class="summary">${project.summary}</p>
     </div>
     <div class="footer"><span>abhay-vinod.vercel.app</span><span>Selected work</span></div>

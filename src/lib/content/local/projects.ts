@@ -33,7 +33,7 @@ export const projects: Project[] = [
       {
         heading: 'Projects from the club',
         body: [
-          'A hand-gesture-controlled lunar rover with a custom test terrain, an ultrasonic radar and a PyQt control app.',
+          'Manus Ad Lunam, a hand-gesture-controlled lunar rover with a custom test terrain, an ultrasonic radar and a PyQt control app.',
           'An Arduino Flappy Bird arcade game, an MQTT pager to call friends to play, and an Arduino learning series on GitHub and Instagram.',
         ],
       },
@@ -42,15 +42,16 @@ export const projects: Project[] = [
     credits: [{ role: 'Hardware specialist', name: 'Abhay Vinod' }],
   },
   {
-    slug: 'lunar-rover',
-    title: 'Lunar Rover',
+    slug: 'manus-ad-lunam',
+    title: 'Manus Ad Lunam',
+    subtitle: 'hand to the moon',
     year: '2025',
     client: 'IT Club',
     role: 'Design, hardware & software',
     summary:
       'A hand-gesture-controlled lunar rover with ultrasonic radar, terrain mapping and a custom test terrain.',
     intro:
-      'A lunar rover built at the IT Club: it moves with hand gestures, scans its surroundings with an ultrasonic sensor radar, and feeds a mesh terrain-mapping mobile app. I also built the specialized terrain it drives on.',
+      'Manus Ad Lunam — “hand to the moon” — is a lunar rover built at the IT Club: it moves with hand gestures, scans its surroundings with an ultrasonic sensor radar, and feeds a mesh terrain-mapping mobile app. I also built the specialized terrain it drives on.',
     tags: ['Robotics', 'ESP-NOW', 'Hand tracking'],
     disciplines: ['hardware', 'software', '3d'],
     cover: tidalCover,
@@ -219,9 +220,9 @@ export const projects: Project[] = [
     client: 'Personal project',
     role: 'Build',
     summary:
-      'A MediaPipe hand-tracking prototype — the learning project that grew into the lunar rover.',
+      'A MediaPipe hand-tracking prototype — the learning project that grew into Manus Ad Lunam.',
     intro:
-      'Before the lunar rover there was this: a hand tracker built with MediaPipe to learn how to read hand gestures from a webcam. That prototype became the rover’s gesture controls.',
+      'Before Manus Ad Lunam there was this: a hand tracker built with MediaPipe to learn how to read hand gestures from a webcam. That prototype became the rover’s gesture controls.',
     tags: ['MediaPipe', 'Python', 'Computer vision'],
     disciplines: ['software'],
     cover: nocturneCover,
@@ -234,7 +235,7 @@ export const projects: Project[] = [
         heading: 'The build',
         body: [
           'A Python script using MediaPipe to track hand landmarks in real time and turn them into gesture commands.',
-          'It started as a way to learn computer vision, then became the control layer for the lunar rover.',
+          'It started as a way to learn computer vision, then became the control layer for Manus Ad Lunam.',
         ],
       },
     ],

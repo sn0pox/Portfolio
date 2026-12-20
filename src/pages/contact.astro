@@ -62,17 +62,13 @@ const details = [
       </div>
 
       <div class="contact-col" data-reveal data-reveal-delay="200">
-        <p class="label">Studio</p>
+        <p class="label">Base</p>
         <p class="contact-text">
           {site.location}<br />
           <span data-local-time data-city={site.city}>{site.city} --:--</span>
         </p>
-        <p class="contact-text contact-text--accent">
-          <span class="dot" aria-hidden="true"></span>
-          {site.availability}
-        </p>
         <p class="contact-text contact-text--muted">
-          Student in KSA, originally from India. Always up for a good project or a hard question.
+          Student in KSA, originally from India. Always up for a good conversation or a hard question.
         </p>
       </div>
     </div>
@@ -203,26 +199,9 @@ const details = [
     color: color-mix(in srgb, var(--color-text) 78%, transparent);
   }
 
-  .contact-text--accent {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-amber);
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
   .contact-text--muted {
     color: color-mix(in srgb, var(--color-text) 75%, transparent);
     max-width: 28ch;
-  }
-
-  .dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 999px;
-    background: var(--color-amber);
   }
 
   .contact-foot {

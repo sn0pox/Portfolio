@@ -12,12 +12,13 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
-      <p class="footer-name display">{site.name}</p>
+      <div class="footer-name-wrap">
+        <p class="footer-name display">{site.name}</p>
+        <span class="footer-codename">{site.codename}</span>
+      </div>
       <div class="footer-top-meta">
         <p class="footer-tagline">{site.tagline}</p>
-        <p class="footer-note">
-          {site.role}, {site.city}. {site.availability}.
-        </p>
+        <p class="footer-note">{site.role}, {site.city}.</p>
       </div>
     </div>
 
@@ -57,16 +58,12 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="footer-col">
-        <p class="footer-heading">Studio</p>
+        <p class="footer-heading">Base</p>
         <p class="footer-copy">
           {site.location}<br />
           <span data-local-time data-city={site.city}>{site.city} --:--</span>
         </p>
         <a class="footer-link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="footer-link footer-availability" href="/contact">
-          <span class="dot" aria-hidden="true"></span>
-          {site.availability}
-        </a>
       </div>
     </div>
 
@@ -97,9 +94,23 @@ const year = new Date().getFullYear();
     border-bottom: 1px solid var(--line);
   }
 
+  .footer-name-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.1rem;
+  }
+
   .footer-name {
     font-size: clamp(3.4rem, 9vw, 8rem);
     color: var(--color-bone);
+  }
+
+  .footer-codename {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-text) 64%, transparent);
   }
 
   .footer-top-meta {
@@ -185,28 +196,6 @@ const year = new Date().getFullYear();
     margin-top: 0.9rem;
     font-size: 0.82rem;
     overflow-wrap: anywhere;
-  }
-
-  .footer-availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.2rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--color-amber);
-  }
-
-  .footer-availability::after {
-    display: none;
-  }
-
-  .dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 999px;
-    background: var(--color-amber);
   }
 
   .footer-base {

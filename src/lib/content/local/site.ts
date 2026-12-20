@@ -3,6 +3,7 @@ import type { SiteSettings } from '../types';
 export const site: SiteSettings = {
   name: 'Abhay Vinod',
   firstName: 'Abhay',
+  codename: 'SnOpOx',
   role: '10th Grade Student • Aspiring Mechatronics & Astronautical Engineer',
   tagline: 'life to code',
   description:
@@ -11,7 +12,6 @@ export const site: SiteSettings = {
   location: 'KSA (from India)',
   city: 'KSA',
   timezone: 'Asia/Riyadh',
-  availability: 'Not available for hire — student projects only',
   url: 'https://abhay-vinod.vercel.app',
   nav: [
     { label: 'Work', href: '/work' },
@@ -19,8 +19,7 @@ export const site: SiteSettings = {
     { label: 'Contact', href: '/contact' },
   ],
   socials: [
-    { label: 'GitHub', handle: '/abhayvinod', href: 'https://github.com/abhayvinod' },
-    { label: 'Instagram', handle: '@abhay.vinod', href: 'https://instagram.com/abhay.vinod' },
-    { label: 'LinkedIn', handle: '/in/abhayvinod', href: 'https://linkedin.com/in/abhayvinod' },
+    { label: 'GitHub', handle: '/sn0pox', href: 'https://github.com/sn0pox' },
+    { label: 'Instagram', handle: '@_sn0pox_', href: 'https://www.instagram.com/_sn0pox_/' },
   ],
 };

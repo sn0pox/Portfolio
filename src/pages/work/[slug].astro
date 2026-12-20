@@ -28,12 +28,15 @@ const next = projects[(position + 1) % projects.length];
         <a class="back" href="/work" data-cursor="Index">← All work</a>
 
         <p class="label eyebrow case-eyebrow">{project.year} — {project.client}</p>
-        <h1 class="case-title display" data-split>{project.title}</h1>
+        <h1 class="case-title display">
+          <span data-split>{project.title}</span>
+          {project.subtitle && <span class="case-subtitle">{project.subtitle}</span>}
+        </h1>
         <p class="case-summary" data-reveal data-reveal-delay="140">{project.summary}</p>
 
         <dl class="case-meta">
           <div>
-            <dt>Client</dt>
+            <dt>Context</dt>
             <dd>{project.client}</dd>
           </div>
           <div>
@@ -178,6 +181,17 @@ const next = projects[(position + 1) % projects.length];
     font-size: clamp(4rem, 15vw, 15rem);
     line-height: 0.98;
     color: var(--color-bone);
+  }
+
+  .case-subtitle {
+    display: inline-block;
+    margin-left: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-text) 72%, transparent);
+    vertical-align: baseline;
   }
 
   .case-summary {

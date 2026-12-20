@@ -17,6 +17,7 @@ const isActive = (href: string) =>
     <a class="nav-brand" href="/" aria-label={`${site.name} — home`}>
       <span class="nav-mark" aria-hidden="true">AV</span>
       <span class="nav-name">{site.name}</span>
+      <span class="nav-codename" aria-hidden="true">{site.codename}</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary">
@@ -35,9 +36,9 @@ const isActive = (href: string) =>
 
     <div class="nav-meta">
       <span class="nav-time" data-local-time data-city={site.city}>{site.city} --:--</span>
-      <a class="nav-cta" href="/contact" aria-label="Let’s talk">
+      <a class="nav-cta" href="/contact" aria-label="Say hi">
         <span class="nav-dot" aria-hidden="true"></span>
-        <span>Let’s talk</span>
+        <span>Say hi</span>
       </a>
     </div>
   </div>
@@ -111,6 +112,13 @@ const isActive = (href: string) =>
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--color-text);
+  }
+
+  .nav-codename {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-text) 60%, transparent);
   }
 
   .nav-links {
@@ -219,7 +227,8 @@ const isActive = (href: string) =>
       display: none;
     }
 
-    .nav-name {
+    .nav-name,
+    .nav-codename {
       display: none;
     }
   }

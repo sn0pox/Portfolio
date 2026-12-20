@@ -12,13 +12,9 @@ const { site } = Astro.props;
   <div class="container">
     <div class="cta-head">
       <p class="label eyebrow" data-reveal>06 — Contact</p>
-      <p class="cta-availability" data-reveal data-reveal-delay="80">
-        <span class="cta-dot" aria-hidden="true"></span>
-        {site.availability}
-      </p>
     </div>
 
-    <h2 class="cta-title display-serif" data-split>Have something in mind?</h2>
+    <h2 class="cta-title display-serif" data-split>Say hello.</h2>
 
     <a class="cta-email display-serif" href={`mailto:${site.email}`} data-cursor="Email">
       {site.email}
@@ -42,7 +38,7 @@ const { site } = Astro.props;
       </div>
 
       <div class="cta-block" data-reveal data-reveal-delay="100">
-        <p class="label">Studio</p>
+        <p class="label">Base</p>
         <p class="cta-text">
           {site.location}<br />
           <span data-local-time data-city={site.city}>{site.city} --:--</span>
@@ -53,10 +49,9 @@ const { site } = Astro.props;
       </div>
 
       <div class="cta-block" data-reveal data-reveal-delay="200">
-        <p class="label">Start here</p>
+        <p class="label">Contact</p>
         <p class="cta-text">
-          A short note about a project, a question about the Arduino series, or just a hello is
-          enough to begin.
+          Questions, feedback, or just a hello — email is the simplest way to reach me.
         </p>
         <a class="btn btn--solid" href={`mailto:${site.email}?subject=Hello%20Abhay`} data-magnetic>
           Say hi
@@ -90,24 +85,6 @@ const { site } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-  }
-
-  .cta-availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-ink);
-  }
-
-  .cta-dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 999px;
-    background: var(--color-ink);
   }
 
   .cta-title {
