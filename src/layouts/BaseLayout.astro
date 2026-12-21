@@ -1,14 +1,11 @@
 ---
-import '@fontsource/mea-culpa/400.css';
-import '@fontsource/ovo/400.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/mea-culpa/latin-400.css';
+import '@fontsource/ovo/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Cursor from '../components/Cursor.astro';
-import Grain from '../components/Grain.astro';
 import { content } from '../lib/content';
 
 interface Props {
@@ -21,7 +18,7 @@ interface Props {
 const { title, description, image, noindex = false } = Astro.props;
 const site = await content.getSite();
 
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+const pageTitle = title ? `${title}, ${site.name}` : `${site.name}, ${site.role}`;
 const desc = description ?? site.description;
 const base = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, base).href;
@@ -62,7 +59,7 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#0d0909" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -73,7 +70,7 @@ const jsonLd = {
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -83,21 +80,27 @@ const jsonLd = {
     <meta name="author" content={site.name} />
     <meta name="generator" content={Astro.generator} />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <script is:inline>
       document.documentElement.classList.add('js');
+      window.setTimeout(function () {
+        if (!document.documentElement.classList.contains('motion-booted')) {
+          document.documentElement.classList.remove('js');
+        }
+      }, 2000);
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-
     <ClientRouter />
+    <style is:global>
+      html,
+      body {
+        overflow-x: clip;
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Nav site={site} />
-    <Cursor />
-    <Grain />
 
     <main id="main">
       <slot />
@@ -110,35 +113,3 @@ const jsonLd = {
     </script>
   </body>
 </html>
-
-<style>
-  ::view-transition-old(root) {
-    animation: 0.35s ease both fade-out;
-  }
-
-  ::view-transition-new(root) {
-    animation: 0.65s cubic-bezier(0.16, 1, 0.3, 1) both wipe-in;
-  }
-
-  @keyframes fade-out {
-    to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes wipe-in {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-    }
-  }
-</style>

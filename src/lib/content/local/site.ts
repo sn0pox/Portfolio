@@ -4,13 +4,13 @@ export const site: SiteSettings = {
   name: 'Abhay Vinod',
   firstName: 'Abhay',
   codename: 'SnOpOx',
-  role: '10th Grade Student • Aspiring Mechatronics & Astronautical Engineer',
-  tagline: 'life to code',
+  role: '10th grade student at IISJed',
+  tagline: 'Student in Jeddah. Builder of small robots and apps.',
   description:
-    'Abhay Vinod is a 10th grade student at IISJed in KSA, originally from India. He is a hardware specialist at his school IT Club, builds robots and apps, and dreams of mechatronics and astronautical engineering.',
+    'Abhay Vinod is a 10th grade student at IISJed in Jeddah who builds robots, apps and hardware, and wants to study mechatronics.',
   email: 'abhay.ayilliath@gmail.com',
-  location: 'KSA (from India)',
-  city: 'KSA',
+  location: 'Jeddah, Saudi Arabia',
+  city: 'Jeddah',
   timezone: 'Asia/Riyadh',
   url: 'https://abhay-vinod.vercel.app',
   nav: [
@@ -19,7 +19,7 @@ export const site: SiteSettings = {
     { label: 'Contact', href: '/contact' },
   ],
   socials: [
-    { label: 'GitHub', handle: '/sn0pox', href: 'https://github.com/sn0pox' },
+    { label: 'GitHub', handle: 'sn0pox', href: 'https://github.com/sn0pox' },
     { label: 'Instagram', handle: '@_sn0pox_', href: 'https://www.instagram.com/_sn0pox_/' },
   ],
 };

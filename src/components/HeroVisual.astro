@@ -1,23 +1,19 @@
-<div class="hero-visual" aria-hidden="true" data-hero-visual>
-  <div class="hero-aura"></div>
-  <div class="hero-poster"></div>
-  <div class="hero-canvas" data-blob-mount></div>
-  <canvas class="hero-ascii" data-blob-ascii></canvas>
-</div>
+<div class="hero-visual" data-hero-visual></div>
 
 <script>
   let cleanup: (() => void) | undefined;
-  let asciiCleanup: (() => void) | undefined;
   let bootToken = 0;
 
-  async function initBlob() {
+  async function initPlanet() {
     const token = ++bootToken;
 
-    const mount = document.querySelector<HTMLElement>('[data-blob-mount]');
-    if (!mount) return;
+    const mount = document.querySelector<HTMLElement>('[data-hero-visual]');
+    const root = document.querySelector<HTMLElement>('[data-hero]');
+    if (!mount || !root) return;
 
     cleanup?.();
     cleanup = undefined;
+    mount.classList.remove('is-fallback');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.matchMedia('(max-width: 799px)').matches;
@@ -25,405 +21,98 @@
     const webgl = (() => {
       try {
         const canvas = document.createElement('canvas');
-        return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+        return Boolean(canvas.getContext('webgl2'));
       } catch {
         return false;
       }
     })();
 
-    if (small || !webgl) return;
+    if (!webgl) {
+      mount.classList.add('is-fallback');
+      return;
+    }
 
     try {
-      const { mountBlob } = await import('../lib/three/blob');
+      const { mountAsteroidBelt } = await import('../lib/three/asteroid-belt');
       if (token !== bootToken) return;
-      cleanup = mountBlob(mount, { reduced });
+      cleanup = mountAsteroidBelt(mount, {
+        root,
+        reduced,
+        interactive: true,
+        shatter: true,
+        reform: 9000,
+        params: small
+          ? {
+              ink: '#f3ecde',
+              background: '#0d0909',
+              center: [0.5, 0.22],
+              size: 0.72,
+              rocks: 1800,
+              dust: 0.5,
+              stars: 0.6,
+            }
+          : {
+              ink: '#f3ecde',
+              background: '#0d0909',
+              center: [0.68, 0.47],
+              size: 0.94,
+              rocks: 4200,
+              dust: 0.8,
+              stars: 0.8,
+            },
+      });
     } catch (error) {
-      console.warn('Hero scene unavailable, using poster.', error);
+      mount.classList.add('is-fallback');
+      console.warn('Hero scene unavailable, using fallback.', error);
     }
   }
 
-  const RAMP = [
-    ' ', '.', '`', '^', '"', ',', ':', ';', 'I', 'l', '!', 'i', '~', '+', '_', '-', '?', ']',
-    '[', '}', '{', '1', ')', '(', '|', '\\', '/', 't', 'f', 'j', 'r', 'x', 'n', 'u', 'v', 'c',
-    'z', 'X', 'Y', 'U', 'J', 'C', 'L', 'Q', '0', 'O', 'Z', 'm', 'w', 'q', 'p', 'd', 'b', 'k',
-    'h', 'a', 'o', '*', '#', 'M', 'W', '&', '8', '%', 'B', '@', '$',
-  ];
-
-  const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
-  const smoothstep = (edge0: number, edge1: number, value: number) => {
-    const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
-    return t * t * (3 - 2 * t);
-  };
-
-  const readColor = (name: string, fallback: string) => {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    const value = /^#?[0-9a-f]{6}$/i.test(raw) ? raw.replace('#', '') : fallback;
-    return [0, 2, 4].map((offset) => parseInt(value.slice(offset, offset + 2), 16));
-  };
-
-  function initAscii() {
-    asciiCleanup?.();
-    asciiCleanup = undefined;
-
-    const visual = document.querySelector<HTMLElement>('[data-hero-visual]');
-    const canvas = document.querySelector<HTMLCanvasElement>('[data-blob-ascii]');
-    if (!visual || !canvas) return;
-
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const small = window.matchMedia('(max-width: 799px)').matches;
-    if (!fine || small) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ink = readColor('--color-ink', '070708');
-    const bone = readColor('--color-bone', 'f2ede2');
-    const accent = readColor('--color-accent', 'e5484d');
-
-    let width = 0;
-    let height = 0;
-    let active = false;
-    let scale = 0;
-    let lit = false;
-    let frame = 0;
-    let lastDraw = 0;
-    const pointer = { x: 0, y: 0 };
-    const startedAt = performance.now();
-    const clock = () => (performance.now() - startedAt) / 1000;
-
-    const resize = () => {
-      const rect = visual.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const clear = () => ctx.clearRect(0, 0, width, height);
-
-    const draw = (time: number) => {
-      if (!width || !height) return;
-
-      clear();
-
-      const lens = Math.min(width, height) * 0.2 * scale;
-      if (lens < 1.5) return;
-
-      const cols = Math.round(clamp(width / 5.8, 64, 108));
-      const cellW = width / cols;
-      const rows = Math.max(1, Math.round(height / (cellW * 1.5)));
-      const cellH = height / rows;
-      const cx = width / 2;
-      const cy = height / 2;
-      const ballR = Math.min(width, height) * 0.385;
-      const px = pointer.x;
-      const py = pointer.y;
-      const fontSize = Math.min(cellH * 1.02, cellW * 1.66);
-
-      const disc = ctx.createRadialGradient(px, py, 0, px, py, lens);
-      disc.addColorStop(0, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.9)`);
-      disc.addColorStop(0.78, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.88)`);
-      disc.addColorStop(0.92, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0.66)`);
-      disc.addColorStop(1, `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, 0)`);
-      ctx.fillStyle = disc;
-      ctx.beginPath();
-      ctx.arc(px, py, lens, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = `400 ${fontSize}px "Cascadia Mono", Consolas, "SF Mono", Menlo, ui-monospace, monospace`;
-
-      const minCol = Math.max(0, Math.floor((px - lens) / cellW));
-      const maxCol = Math.min(cols - 1, Math.ceil((px + lens) / cellW));
-      const minRow = Math.max(0, Math.floor((py - lens) / cellH));
-      const maxRow = Math.min(rows - 1, Math.ceil((py + lens) / cellH));
-
-      for (let row = minRow; row <= maxRow; row += 1) {
-        for (let col = minCol; col <= maxCol; col += 1) {
-          const x = (col + 0.5) * cellW;
-          const y = (row + 0.5) * cellH;
-          const lensDist = Math.hypot(x - px, y - py);
-          if (lensDist > lens) continue;
-
-          const fall = 1 - smoothstep(lens * 0.86, lens, lensDist);
-          if (fall <= 0.02) continue;
-
-          const nx = (x - cx) / ballR;
-          const ny = (y - cy) / ballR;
-          const dist = Math.hypot(nx, ny);
-          if (dist > 1.05) continue;
-
-          const angle = Math.atan2(ny, nx);
-          const wobble =
-            1 +
-            0.055 * Math.sin(angle * 3 + time * 0.55) +
-            0.04 * Math.sin(angle * 5 - time * 0.4) +
-            0.025 * Math.sin(angle * 8 + time * 0.3);
-
-          const edge = dist / wobble;
-          const z = Math.sqrt(Math.max(0, 1 - dist * dist));
-          const noise =
-            Math.sin(nx * 2.7 + time * 0.5) * Math.cos(ny * 3.1 - time * 0.35) * 0.5 +
-            Math.sin((nx + ny) * 4.6 + time * 0.7) * 0.25;
-          const light = -nx * 0.35 - ny * 0.5 + z * 0.8;
-          const shade = clamp(0.55 + light * 0.22 + noise * 0.16, 0, 1);
-
-          const index = Math.min(RAMP.length - 1, Math.floor(shade * (RAMP.length - 1)));
-          const char = RAMP[index];
-          if (char === ' ') continue;
-
-          const alpha = (0.58 + shade * 0.36) * fall;
-
-          if (edge > 0.9) {
-            ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${alpha})`;
-          } else {
-            ctx.fillStyle = `rgba(${bone[0]}, ${bone[1]}, ${bone[2]}, ${alpha})`;
-          }
-
-          ctx.fillText(char, x, y);
-        }
-      }
-
-      ctx.globalCompositeOperation = 'destination-in';
-      const mask = ctx.createRadialGradient(cx, cy, ballR * 0.9, cx, cy, ballR * 1.03);
-      mask.addColorStop(0, 'rgba(0, 0, 0, 1)');
-      mask.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = mask;
-      ctx.fillRect(0, 0, width, height);
-      ctx.globalCompositeOperation = 'source-over';
-    };
-
-    const setLit = (next: boolean) => {
-      if (next === lit) return;
-      lit = next;
-      visual.classList.toggle('is-ascii', next);
-    };
-
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    };
-
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
-      if (!lastDraw) lastDraw = now - 16;
-      const dt = Math.min(64, now - lastDraw);
-      if (dt < 16) return;
-      lastDraw = now;
-
-      const target = active ? 1 : 0;
-      scale += (target - scale) * (1 - Math.exp(-dt / 80));
-      if (Math.abs(target - scale) < 0.012) scale = target;
-
-      if (!active && scale === 0) {
-        clear();
-        setLit(false);
-        stop();
-        return;
-      }
-
-      setLit(true);
-      draw((now - startedAt) / 1000);
-    };
-
-    const start = () => {
-      if (frame || reduced) return;
-      lastDraw = 0;
-      frame = requestAnimationFrame(tick);
-    };
-
-    const deactivate = () => {
-      active = false;
-      if (reduced) {
-        scale = 0;
-        clear();
-        setLit(false);
-      } else {
-        start();
-      }
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = visual.getBoundingClientRect();
-      const dx = event.clientX - (rect.left + rect.width / 2);
-      const dy = event.clientY - (rect.top + rect.height / 2);
-
-      if (Math.hypot(dx, dy) < rect.width * 0.4) {
-        pointer.x = event.clientX - rect.left;
-        pointer.y = event.clientY - rect.top;
-
-        if (!active) {
-          active = true;
-          if (reduced) {
-            scale = 1;
-            resize();
-            setLit(true);
-          } else {
-            start();
-          }
-        }
-
-        if (reduced) {
-          draw(0.8);
-        } else {
-          draw(clock());
-          lastDraw = performance.now();
-        }
-      } else if (active || scale > 0) {
-        deactivate();
-      }
-    };
-
-    const onLeave = () => deactivate();
-
-    const onResize = () => {
-      resize();
-      if (active || scale > 0) draw(reduced ? 0.8 : clock());
-    };
-
-    const resizeObserver = new ResizeObserver(onResize);
-    resizeObserver.observe(visual);
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('scroll', onLeave, { passive: true });
-    window.addEventListener('blur', onLeave);
-    document.addEventListener('pointerleave', onLeave);
-
-    resize();
-
-    asciiCleanup = () => {
-      stop();
-      active = false;
-      scale = 0;
-      lit = false;
-      resizeObserver.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('scroll', onLeave);
-      window.removeEventListener('blur', onLeave);
-      document.removeEventListener('pointerleave', onLeave);
-      visual.classList.remove('is-ascii');
-      ctx.clearRect(0, 0, width, height);
-    };
-  }
-
-  initBlob();
-  initAscii();
+  initPlanet();
 
   document.addEventListener('astro:page-load', () => {
-    initBlob();
-    initAscii();
+    initPlanet();
   });
 
   document.addEventListener('astro:before-swap', () => {
     bootToken += 1;
     cleanup?.();
     cleanup = undefined;
-    asciiCleanup?.();
-    asciiCleanup = undefined;
   });
 </script>
 
 <style>
   .hero-visual {
     position: absolute;
-    top: 50%;
-    right: 1%;
-    width: clamp(380px, 37vw, 620px);
-    aspect-ratio: 1;
-    transform: translateY(-50%);
-    pointer-events: none;
+    inset: 0;
+    overflow: hidden;
     z-index: 1;
+    pointer-events: none;
+    background: var(--color-ink);
   }
 
-  .hero-aura {
-    position: absolute;
-    inset: 10%;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 26%, transparent) 0%,
-      color-mix(in srgb, var(--color-bone) 8%, transparent) 52%,
-      transparent 72%
-    );
-    filter: blur(56px);
-    opacity: 0.85;
-  }
-
-  .hero-poster {
-    position: absolute;
-    inset: 5%;
-    background: url('/hero-blob.webp') center / contain no-repeat;
-    filter: blur(4px) saturate(1.03);
-    opacity: 0.92;
-    transition:
-      opacity 1.2s var(--ease-out),
-      filter 1.2s var(--ease-out);
-  }
-
-  .hero-visual:has(.blob-canvas) .hero-poster {
-    opacity: 0.2;
-    filter: blur(30px) saturate(1.05);
-  }
-
-  .hero-canvas {
-    position: absolute;
-    inset: 0;
-    transition:
-      opacity 0.45s var(--ease-out),
-      filter 0.45s var(--ease-out);
-  }
-
-  .hero-canvas :global(.blob-canvas) {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-  }
-
-  .hero-ascii {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .hero-visual :global(.blob-canvas) {
     opacity: 0;
-    z-index: 2;
-    transition: opacity 0.28s var(--ease-out);
+    transition: opacity 0.9s var(--ease-out);
   }
 
-  .hero-visual.is-ascii .hero-ascii {
+  .hero-visual :global(.blob-canvas.is-ready) {
     opacity: 1;
   }
 
-  @media (max-width: 1023px) {
-    .hero-visual {
-      top: 40%;
-      right: 0;
-      width: clamp(280px, 35vw, 450px);
-    }
+  /* No WebGL: a still sketch of the same composition beats a black box. */
+  .hero-visual.is-fallback::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 65% 42%, oklch(0.945 0.02 85 / 0.85), oklch(0.945 0.02 85 / 0.25) 14%, transparent 15%),
+      radial-gradient(34% 9% at 68% 47%, oklch(0.945 0.02 85 / 0.28), transparent 70%);
   }
 
-  @media (max-width: 799px) {
-    .hero-visual {
-      top: 30%;
-      right: 0;
-      width: clamp(250px, 68vw, 360px);
-    }
-
-    .hero-poster {
-      inset: 2%;
-      filter: none;
-      opacity: 0.95;
-    }
-
-    .hero-ascii {
-      display: none;
+  @media (prefers-reduced-motion: reduce) {
+    .hero-visual :global(.blob-canvas) {
+      transition: none;
+      opacity: 1;
     }
   }
 </style>

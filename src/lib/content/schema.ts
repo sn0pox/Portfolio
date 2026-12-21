@@ -56,14 +56,10 @@ export const projectSchema = z.object({
   intro: z.string(),
   tags: z.array(z.string()),
   disciplines: z.array(disciplineSchema),
-  cover: image,
-  gallery: z.array(mediaSchema),
+  cover: image.optional(),
+  gallery: z.array(mediaSchema).optional(),
   featured: z.boolean(),
   order: z.number(),
-  palette: z.object({
-    bg: z.string(),
-    fg: z.string(),
-  }),
   sections: z.array(
     z.object({
       heading: z.string(),
@@ -96,15 +92,7 @@ export const aboutSchema = z.object({
   headline: z.string(),
   intro: z.string(),
   bio: z.array(z.string()),
-  portrait: image,
-  portraitAlt: z.string(),
   timeline: z.array(timelineEntrySchema),
   tools: z.array(z.string()),
   recognition: z.array(z.string()),
-  stats: z.array(
-    z.object({
-      value: z.string(),
-      label: z.string(),
-    }),
-  ),
 });

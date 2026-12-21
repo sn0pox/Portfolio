@@ -1,33 +1,26 @@
 import type { Project } from '../types';
-import verdantCover from '../../../assets/work/verdant/cover.jpg';
-import tidalCover from '../../../assets/work/tidal/cover.jpg';
-import atlasCover from '../../../assets/work/atlas/cover.jpg';
-import nocturneCover from '../../../assets/work/nocturne/cover.jpg';
 
 export const projects: Project[] = [
   {
     slug: 'it-club',
     title: 'IT Club',
-    year: '2025 — 2026',
+    year: '2025 to 2026',
     client: 'IISJed',
-    role: 'Well-known member & hardware specialist',
+    role: 'Member and hardware specialist',
     summary:
-      'Hardware specialist at the school IT Club — building robots, gadgets and tools with the team.',
+      'Hardware specialist at the IISJed IT Club.',
     intro:
-      'The school IT Club is where a lot of my projects start. As one of the club’s hardware specialists, I help members wire, debug and build — from rovers to arcade games to Arduino starter kits.',
+      'The school IT Club is where a lot of my projects start. As one of the club’s hardware specialists I help members wire, debug and build, from rovers and arcade games to Arduino starter kits.',
     tags: ['Club', 'Hardware', 'Community'],
     disciplines: ['hardware', 'software'],
-    cover: verdantCover,
-    gallery: [],
     featured: true,
     order: 1,
-    palette: { bg: '#12544f', fg: '#e8eee5' },
     sections: [
       {
         heading: 'What I do',
         body: [
-          'I’m a well-known member of the IT Club and one of the club’s hardware specialists — the person people come to when something needs wiring, soldering or debugging.',
-          'I build projects across hardware, software and everything in between, some solo and some with a partner, and I help newer members get their first circuits working.',
+          'I’m a well-known member of the IT Club and one of its hardware specialists, the person people come to when something needs wiring, soldering or debugging.',
+          'I build projects across hardware and software, some solo and some with a partner, and I help newer members get their first circuits working.',
         ],
       },
       {
@@ -47,37 +40,32 @@ export const projects: Project[] = [
     subtitle: 'hand to the moon',
     year: '2025',
     client: 'IT Club',
-    role: 'Design, hardware & software',
+    role: 'Design, hardware and software',
     summary:
-      'A hand-gesture-controlled lunar rover with ultrasonic radar, terrain mapping and a custom test terrain.',
+      'A gesture-controlled lunar rover with radar and terrain mapping.',
     intro:
-      'Manus Ad Lunam — “hand to the moon” — is a lunar rover built at the IT Club: it moves with hand gestures, scans its surroundings with an ultrasonic sensor radar, and feeds a mesh terrain-mapping mobile app. I also built the specialized terrain it drives on.',
+      'Manus Ad Lunam means “hand to the moon”: a gesture-controlled lunar rover with radar and a live terrain map.',
     tags: ['Robotics', 'ESP-NOW', 'Hand tracking'],
     disciplines: ['hardware', 'software', '3d'],
-    cover: tidalCover,
-    gallery: [],
     featured: true,
     order: 2,
-    palette: { bg: '#092328', fg: '#8bbb92' },
     sections: [
       {
         heading: 'The rover',
         body: [
-          'A small rover driven over ESP-NOW from a PC, with an ultrasonic sensor acting as a radar that reads distance and maps the world around it.',
-          'It moves with hand gestures — tracked with MediaPipe and sent wirelessly to the rover over ESP-NOW.',
+          'An ESP32 rover driven over ESP-NOW, with an ultrasonic radar and MediaPipe hand tracking from a PC.',
         ],
       },
       {
         heading: 'The software',
         body: [
-          'A specialized control app in Python using PyQt for driving the rover and watching its sensor readings.',
-          'A companion mobile app that renders a mesh terrain map from the rover’s distance data.',
+          'A PyQt control app, and a mobile app that turns distance readings into a terrain mesh.',
         ],
       },
       {
         heading: 'The terrain',
         body: [
-          'I built a specialized test terrain made for the rover — designed to stress its wheels, clearance and sensor readings while driving.',
+          'A custom test track built to stress wheels, clearance and sensor readings.',
         ],
       },
     ],
@@ -89,31 +77,28 @@ export const projects: Project[] = [
     title: 'Ormyn',
     year: '2026',
     client: 'Self',
-    role: 'Solo project — design & build',
+    role: 'Solo build',
     summary:
-      'A Windows Dynamic Island-style app — my main solo build — with AI and phone monitoring in the works.',
+      'A Dynamic Island-style desktop app for Windows, my main solo build.',
     intro:
-      'Ormyn is my highlight project: a Windows desktop app that puts a Dynamic Island-style panel on your screen. It works for the most part right now, and the roadmap is where it gets fun.',
-    tags: ['Windows', 'Desktop app', 'Highlight'],
+      'Ormyn is a Windows desktop app that puts a Dynamic Island-style panel on your screen. It mostly works today, and the roadmap is where it gets more interesting.',
+    tags: ['Windows', 'Desktop app', 'Solo build'],
     disciplines: ['software'],
-    cover: nocturneCover,
-    gallery: [],
     featured: true,
     order: 3,
-    palette: { bg: '#0b0b0c', fg: '#f2ede2' },
     sections: [
       {
         heading: 'What it does',
         body: [
-          'A Dynamic Island-style floating widget for Windows, giving you quick-glance information at the top of the desktop.',
-          'It’s my own project from start to finish — one of the few things I’ve built completely solo, and the one I’m proudest of. Most of it works already.',
+          'A Dynamic Island-style floating widget for Windows, giving quick-glance information at the top of the desktop.',
+          'It is my own project from start to finish, one of the few things I have built completely solo, and the one I am proudest of.',
         ],
       },
       {
         heading: 'In the works',
         body: [
           'An AI layer that can control the PC from a hotkey.',
-          'Connecting to my phone running a Linux distro in Termux, and using it as a PC monitoring screen.',
+          'Connecting to my phone running a Linux distro in Termux and using it as a PC monitoring screen.',
         ],
       },
     ],
@@ -125,24 +110,21 @@ export const projects: Project[] = [
     title: 'Pinger',
     year: '2025',
     client: 'Personal project',
-    role: 'Hardware & firmware',
+    role: 'Hardware and firmware',
     summary:
-      'An MQTT pager that buzzes a friend to come play — and sends a confirmation when they get it.',
+      'An MQTT pager that buzzes a friend and confirms delivery.',
     intro:
-      'A tiny device with a big purpose: ping a friend over an MQTT server to call them to play, and send a message back confirming the ping was received.',
+      'A tiny device with a simple purpose: ping a friend over an MQTT server to call them to play, and send a message back confirming the ping was received.',
     tags: ['MQTT', 'IoT', 'Arduino'],
     disciplines: ['hardware', 'software'],
-    cover: atlasCover,
-    gallery: [],
     featured: true,
     order: 4,
-    palette: { bg: '#0c2c31', fg: '#e8eee5' },
     sections: [
       {
         heading: 'How it works',
         body: [
-          'One device publishes a ping to an MQTT server; the other device subscribes, lights up or buzzes, and sends a received-message confirmation back to the sender.',
-          'Simple, but it taught me a lot about brokers, topics and making two tiny computers talk to each other.',
+          'One device publishes a ping to an MQTT server. The other device subscribes, lights up or buzzes, and sends a received-message confirmation back to the sender.',
+          'It is simple, but it taught me a lot about brokers, topics and making two tiny computers talk to each other.',
         ],
       },
     ],
@@ -153,31 +135,28 @@ export const projects: Project[] = [
     slug: 'arduino-kit-series',
     title: 'Arduino Kit Series',
     year: '2026',
-    client: 'GitHub + Instagram',
-    role: 'Creator & instructor',
+    client: 'GitHub and Instagram',
+    role: 'Creator and instructor',
     summary:
-      'A GitHub and Instagram series teaching beginners to learn with their Arduino kit — starting with B1_Blink_LED.',
+      'A GitHub and Instagram series that teaches beginners with their Arduino kit, starting with B1_Blink_LED.',
     intro:
-      'A growing set of GitHub repos paired with an Instagram page, teaching people how to learn with their Arduino kit one project at a time. The first repo is B1_Blink_LED — the ceremonial first-ever blink LED project.',
+      'A growing set of GitHub repos paired with an Instagram page that teaches people to learn with their Arduino kit one project at a time. The first repo is B1_Blink_LED, the ceremonial first blink.',
     tags: ['Open source', 'Tutorials', 'Arduino'],
     disciplines: ['hardware', 'software'],
-    cover: verdantCover,
-    gallery: [],
     featured: false,
     order: 5,
-    palette: { bg: '#12544f', fg: '#e8eee5' },
     sections: [
       {
         heading: 'The idea',
         body: [
-          'Most people get an Arduino starter kit, blink one LED and stop. This series turns that kit into a guided path — each repo is one small project with the code and notes to go with it.',
+          'Most people get an Arduino starter kit, blink one LED and stop. This series turns that kit into a guided path, with each repo holding one small project, the code and the notes to go with it.',
           'The series is paired with an Instagram page so beginners can follow along and post their own builds.',
         ],
       },
       {
         heading: 'The repos',
         body: [
-          'B1_Blink_LED — the first step: making an LED blink, the way every maker starts.',
+          'B1_Blink_LED is the first step: making an LED blink, the way every maker starts.',
           'More repos are on the way, following the same numbered format.',
         ],
       },
@@ -191,22 +170,19 @@ export const projects: Project[] = [
     year: '2025',
     client: 'Personal project',
     role: 'Build',
-    summary: 'An Arduino-powered Flappy Bird arcade game you can hold in your hand.',
+    summary: 'An Arduino-powered Flappy Bird game you can hold in your hand.',
     intro:
       'A tiny arcade cabinet running Flappy Bird on an Arduino, with a screen and a button to flap. Built for the fun of making a real game in hardware.',
     tags: ['Arduino', 'Arcade', 'Game'],
     disciplines: ['hardware', 'software'],
-    cover: tidalCover,
-    gallery: [],
     featured: false,
     order: 6,
-    palette: { bg: '#092328', fg: '#8bbb92' },
     sections: [
       {
         heading: 'The build',
         body: [
-          'An Arduino driving a small display with the game loop written in C++ — pipes, gravity, collision and a score.',
-          'A single button is the only control: tap to flap, try not to crash.',
+          'An Arduino driving a small display with the game loop written in C++: pipes, gravity, collision and a score.',
+          'A single button is the only control. Tap to flap, try not to crash.',
         ],
       },
     ],
@@ -220,16 +196,13 @@ export const projects: Project[] = [
     client: 'Personal project',
     role: 'Build',
     summary:
-      'A MediaPipe hand-tracking prototype — the learning project that grew into Manus Ad Lunam.',
+      'A MediaPipe hand-tracking prototype that became the gesture controls for Manus Ad Lunam.',
     intro:
       'Before Manus Ad Lunam there was this: a hand tracker built with MediaPipe to learn how to read hand gestures from a webcam. That prototype became the rover’s gesture controls.',
     tags: ['MediaPipe', 'Python', 'Computer vision'],
     disciplines: ['software'],
-    cover: nocturneCover,
-    gallery: [],
     featured: false,
     order: 7,
-    palette: { bg: '#0b0b0c', fg: '#f2ede2' },
     sections: [
       {
         heading: 'The build',
@@ -245,37 +218,34 @@ export const projects: Project[] = [
   {
     slug: 'small-experiments',
     title: 'Small Experiments',
-    year: '2024 — 2026',
-    client: 'School & personal',
+    year: '2024 to 2026',
+    client: 'School and personal',
     role: 'Build',
     summary:
-      'Useless Password, Storage Sense, list checker and string checker — small builds worth keeping around.',
+      'Useless Password, Storage Sense, a list checker and a string checker: small builds worth keeping around.',
     intro:
-      'A grab-bag of small projects: some from school, some from late-night curiosity. None of them are big, but they’re where I learned to write code.',
+      'A grab-bag of small projects, some from school and some from late-night curiosity. None of them are big, but they are where I learned to write code.',
     tags: ['Python', 'Experiments', 'School'],
     disciplines: ['software'],
-    cover: atlasCover,
-    gallery: [],
     featured: false,
     order: 8,
-    palette: { bg: '#0c2c31', fg: '#e8eee5' },
     sections: [
       {
         heading: 'Useless Password',
         body: [
-          'It takes in a password and does nothing with it. That’s the whole app — a joke project that taught me input handling.',
+          'It takes in a password and does nothing with it. That is the whole app, a joke project that taught me input handling.',
         ],
       },
       {
         heading: 'Storage Sense',
         body: [
-          'An app meant to alert you when your disk space drops under 10%. It’s non-functional right now, but it’s on the list to fix.',
+          'An app meant to alert you when your disk space drops under 10 percent. It is non-functional right now, but it is on the list to fix.',
         ],
       },
       {
         heading: 'School tools',
         body: [
-          'A list checker and a string checker — small school projects for practising logic and edge cases.',
+          'A list checker and a string checker, two small school projects for practising logic and edge cases.',
         ],
       },
     ],

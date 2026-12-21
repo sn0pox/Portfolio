@@ -23,4 +23,3 @@ export type About = z.infer<typeof aboutSchema>;
 
 export type ProjectSection = Project['sections'][number];
 export type Credit = Project['credits'][number];
-export type Stat = About['stats'][number];

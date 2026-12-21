@@ -5,12 +5,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Not found" noindex description="That page has wandered off.">
   <section class="notfound">
     <div class="container">
-      <p class="label eyebrow" data-reveal>404 — Not found</p>
-      <h1 class="notfound-title display" data-split>Lost the thread.</h1>
-      <p class="notfound-copy" data-reveal data-reveal-delay="140">
+      <p class="label notfound-code">404, not found</p>
+      <h1 class="notfound-title">Lost the thread.</h1>
+      <p class="notfound-copy">
         This page has wandered off. The work is still where you left it.
       </p>
-      <div class="notfound-actions" data-reveal data-reveal-delay="220">
+      <div class="notfound-actions">
         <a class="btn btn--solid" href="/">Back home</a>
         <a class="btn" href="/work">See the work</a>
       </div>
@@ -23,28 +23,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     display: grid;
     align-items: center;
     min-height: 100svh;
-    padding-block: calc(var(--nav-h) + 4rem) 4rem;
+    padding-block: calc(var(--nav-h) + var(--space-2xl)) var(--space-2xl);
   }
 
   .notfound-title {
-    margin-top: 1.2rem;
-    font-size: clamp(4rem, 14vw, 13rem);
+    margin-top: var(--space-sm);
+    font-size: var(--text-section);
     line-height: 0.98;
     color: var(--color-bone);
   }
 
   .notfound-copy {
-    margin-top: 1.5rem;
+    margin-top: var(--space-md);
     max-width: 40ch;
-    font-size: var(--step-1);
+    font-size: var(--text-lead);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-text) 76%, transparent);
+    color: var(--color-text);
   }
 
   .notfound-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2.5rem;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
   }
 </style>

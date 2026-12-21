@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCta from '../components/ContactCta.astro';
-import Roadmap from '../components/Roadmap';
-import Stats from '../components/Stats';
+import Roadmap from '../components/Roadmap.astro';
 import { content } from '../lib/content';
 
 const site = await content.getSite();
@@ -12,93 +10,78 @@ const about = await content.getAbout();
 
 <BaseLayout
   title="About"
-  description="Abhay Vinod — 10th grade student at IISJed, KSA, IT Club hardware specialist, and aspiring mechatronics engineer."
+  description="Abhay Vinod is a 10th grade student at IISJed in Jeddah, a hardware specialist at his school IT Club, and an aspiring mechatronics engineer."
 >
   <header class="about-head">
     <div class="container">
-      <p class="label eyebrow" data-reveal>About — {site.city}</p>
-      <h1 class="about-title display" data-split>{about.headline}</h1>
+      <h1 class="about-title" data-reveal data-reveal-delay="80">{about.headline}</h1>
       <p class="about-intro" data-reveal data-reveal-delay="140">{about.intro}</p>
     </div>
   </header>
 
-  <section class="about-main section">
+  <section class="about-main section" aria-labelledby="bio-title">
     <div class="container about-cols">
-      <div class="about-portrait duotone" data-reveal>
-        <Image
-          src={about.portrait}
-          alt={about.portraitAlt}
-          widths={[560, 840, 1120, 1400]}
-          sizes="(max-width: 860px) 92vw, 40vw"
-          loading="eager"
-        />
-      </div>
+      <aside class="about-card" data-reveal>
+        <h2 id="bio-title" class="about-card-title">{site.name}</h2>
+        <p class="about-card-code">{site.codename}</p>
+        <dl class="about-facts">
+          <div>
+            <dt>Based</dt>
+            <dd>{site.location}</dd>
+          </div>
+          <div>
+            <dt>School</dt>
+            <dd>IISJed, grade 10</dd>
+          </div>
+          <div>
+            <dt>Club</dt>
+            <dd>IT Club, hardware specialist</dd>
+          </div>
+        </dl>
+      </aside>
 
       <div class="about-bio">
         {
           about.bio.map((paragraph, index) => (
-            <p data-reveal data-reveal-delay={index * 90}>{paragraph}</p>
+            <p data-reveal data-reveal-delay={index * 70}>{paragraph}</p>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section class="about-quote" aria-label="Working principle">
-    <div class="container about-quote-inner">
-      <blockquote class="about-quote-text display" data-reveal>
-        “Taste is just attention, paid slowly.”
-      </blockquote>
-      <p class="about-quote-note label" data-reveal data-reveal-delay="120">Working principle — 01</p>
-    </div>
-  </section>
-
-  <section class="about-stats">
-    <div class="container">
-      <Stats stats={about.stats} variant="about" client:visible />
-    </div>
-  </section>
-
-  <section class="roadmap section" id="roadmap">
+  <section class="roadmap section" id="roadmap" aria-labelledby="roadmap-title">
     <div class="container">
       <div class="roadmap-head">
-        <div>
-          <p class="label eyebrow" data-reveal>Roadmap</p>
-          <h2 class="roadmap-title display-serif" data-split>The road so far.</h2>
-        </div>
-        <p class="roadmap-intro" data-reveal data-reveal-delay="120">
-          From a classroom in India to rovers and apps in Riyadh — a few stops on the way.
+        <h2 id="roadmap-title" class="roadmap-title" data-reveal>The road so far.</h2>
+        <p class="roadmap-intro" data-reveal data-reveal-delay="100">
+          From a classroom in India to rovers and apps in Jeddah.
         </p>
       </div>
 
-      <Roadmap entries={about.timeline} client:visible />
+      <Roadmap entries={about.timeline} />
     </div>
   </section>
 
-  <section class="toolbelt mist">
+  <section class="toolbelt section" aria-labelledby="toolbelt-title">
     <div class="container">
       <div class="toolbelt-head">
-        <div>
-          <p class="label eyebrow" data-reveal>Toolbelt</p>
-          <h2 class="toolbelt-title display-serif" data-split>What I reach for.</h2>
-        </div>
+        <h2 id="toolbelt-title" class="toolbelt-title" data-reveal>What I reach for.</h2>
         <p class="toolbelt-note" data-reveal data-reveal-delay="100">
-          Tools change; taste compounds. These are the ones I know deeply enough to forget about.
+          Tools I know well enough to stop thinking about.
         </p>
       </div>
 
-      <ul class="tools">
+      <ul class="tools" data-reveal>
         {
-          about.tools.map((tool, index) => (
-            <li data-reveal data-reveal-delay={index * 40}>
-              {tool}
-            </li>
+          about.tools.map((tool) => (
+            <li>{tool}</li>
           ))
         }
       </ul>
 
-      <div class="recognition">
-        <p class="label">Recognition</p>
+      <div class="recognition" data-reveal>
+        <h3 class="recognition-title">Recognition and activities</h3>
         <ul class="recognition-list">
           {about.recognition.map((item) => <li>{item}</li>)}
         </ul>
@@ -106,216 +89,218 @@ const about = await content.getAbout();
     </div>
   </section>
 
-  <ContactCta site={site} />
+  <ContactCta
+    site={site}
+    title="Ask me anything."
+    note="School, robotics, the IT Club or the Arduino series: email is the easiest place to reach me."
+  />
 </BaseLayout>
 
 <style>
   .about-head {
-    padding-top: calc(var(--nav-h) + clamp(4rem, 11vh, 8rem));
-    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+    padding-top: calc(var(--nav-h) + clamp(var(--space-2xl), 9vw, var(--space-4xl)));
+    padding-bottom: clamp(var(--space-xl), 5vw, var(--space-2xl));
+    border-bottom: 1px solid var(--color-line);
   }
 
   .about-title {
-    margin-top: 1.2rem;
+    margin-top: var(--space-md);
     max-width: 14ch;
-    font-size: clamp(3.2rem, 10vw, 9.5rem);
-    line-height: 0.98;
+    font-size: var(--text-section);
+    line-height: 1;
     color: var(--color-bone);
   }
 
   .about-intro {
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: var(--space-lg);
     max-width: 54ch;
-    font-size: var(--step-1);
+    font-size: var(--text-lead);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-text) 82%, transparent);
-  }
-
-  .about-main {
-    border-top: 1px solid var(--line);
+    color: var(--color-text);
   }
 
   .about-cols {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: clamp(2rem, 6vw, 7rem);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(var(--space-xl), 6vw, var(--space-3xl));
     align-items: start;
   }
 
-  .about-portrait {
-    aspect-ratio: 4 / 5;
-    border-radius: 2px;
+  .about-card {
     position: sticky;
-    top: calc(var(--nav-h) + 2rem);
+    top: calc(var(--nav-h) + var(--space-lg));
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-slate);
+  }
+
+  .about-card-title {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    color: var(--color-bone);
+  }
+
+  .about-card-code {
+    font-size: var(--text-sm);
+    color: var(--color-signal-soft);
+  }
+
+  .about-facts {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0 0;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .about-facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-md);
+  }
+
+  .about-facts dt {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .about-facts dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--color-text);
+    text-align: right;
   }
 
   .about-bio {
     display: grid;
-    gap: 1.4rem;
-    padding-top: 0.5rem;
+    gap: var(--space-md);
   }
 
   .about-bio p {
-    font-size: var(--step-1);
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--color-text) 84%, transparent);
-    max-width: 52ch;
+    max-width: 58ch;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--color-text);
   }
 
-  .about-bio p:first-child::first-letter {
-    float: left;
-    font-family: var(--font-display);
-    font-size: 4.4em;
-    line-height: 0.82;
-    padding-right: 0.12em;
-    color: var(--color-teal-bright);
-  }
-
-  .about-stats {
-    padding-block: clamp(3rem, 6vw, 5rem);
-    border-block: 1px solid var(--line);
-    background: color-mix(in srgb, var(--color-slate-2) 30%, transparent);
-  }
-
-  .about-quote {
-    padding-block: clamp(4.5rem, 10vw, 9rem);
-    border-top: 1px solid var(--line);
-    background:
-      radial-gradient(ellipse 55% 60% at 50% 50%, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 70%),
-      var(--color-ink);
-  }
-
-  .about-quote-inner {
-    display: grid;
-    justify-items: center;
-    gap: clamp(1.2rem, 3vw, 2rem);
-    text-align: center;
-  }
-
-  .about-quote-text {
-    max-width: 22ch;
-    font-size: clamp(2.6rem, 6.4vw, 6.4rem);
-    line-height: 1.04;
-    color: var(--color-bone);
-    text-wrap: balance;
-  }
-
-  .about-quote-note {
-    color: var(--color-amber);
+  .roadmap {
+    border-top: 1px solid var(--color-line);
   }
 
   .roadmap-head {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(2rem, 6vw, 6rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(var(--space-lg), 5vw, var(--space-3xl));
     align-items: end;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: clamp(var(--space-xl), 5vw, var(--space-2xl));
   }
 
   .roadmap-title {
-    margin-top: 0.9rem;
-    font-size: clamp(2.6rem, 6vw, 5.4rem);
-    line-height: 0.98;
+    font-size: var(--text-section);
+    line-height: 1;
     color: var(--color-bone);
   }
 
   .roadmap-intro {
-    max-width: 34ch;
-    padding-bottom: 0.4rem;
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    max-width: 36ch;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--color-text);
   }
 
   .toolbelt {
-    padding-block: clamp(5rem, 11vw, 10rem);
+    border-top: 1px solid var(--color-line);
+    background: var(--color-bone);
+    color: var(--color-ink-text);
+  }
+
+  .toolbelt :focus-visible {
+    outline-color: var(--color-ink);
   }
 
   .toolbelt-head {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: end;
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+    gap: var(--space-sm);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-line-ink);
   }
 
   .toolbelt-title {
-    margin-top: 0.9rem;
-    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    font-size: var(--text-section);
+    line-height: 1;
     color: var(--color-ink);
   }
 
   .toolbelt-note {
     max-width: 34ch;
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-    padding-bottom: 0.5rem;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--color-ink-soft);
   }
 
   .tools {
-    list-style: none;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-xs);
+    margin-top: var(--space-xl);
   }
 
   .tools li {
-    padding: 0.55rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-abyss) 22%, transparent);
-    border-radius: 999px;
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    color: color-mix(in srgb, var(--color-abyss) 82%, transparent);
+    padding: var(--space-xs) var(--space-md);
+    border: 1px solid var(--color-line-ink);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--color-ink-text);
   }
 
   .recognition {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid color-mix(in srgb, var(--color-abyss) 20%, transparent);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-line-ink);
+  }
+
+  .recognition-title {
+    font-size: var(--text-xl);
+    color: var(--color-ink);
   }
 
   .recognition-list {
-    list-style: none;
-    margin: 1.2rem 0 0;
-    padding: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.7rem 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xs) var(--space-xl);
+    margin-top: var(--space-md);
   }
 
   .recognition-list li {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--color-abyss) 78%, transparent);
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-abyss) 14%, transparent);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-line-ink);
+    font-size: var(--text-md);
+    line-height: 1.5;
+    color: var(--color-ink-text);
   }
 
   @media (max-width: 860px) {
     .about-cols {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .about-portrait {
+    .about-card {
       position: static;
-      aspect-ratio: 5 / 4;
     }
 
     .roadmap-head {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       align-items: start;
-      gap: 1.2rem;
-    }
-
-    .toolbelt-head {
-      grid-template-columns: 1fr;
     }
 
     .recognition-list {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

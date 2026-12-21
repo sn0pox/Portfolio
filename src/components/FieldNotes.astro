@@ -9,230 +9,147 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<section class="field" data-gallery aria-labelledby="field-title">
-  <div class="container field-head">
-    <div>
-      <p class="label eyebrow" data-reveal>03 — Field notes</p>
-      <h2 id="field-title" class="field-title display-serif" data-split>Between the work.</h2>
-    </div>
-    <p class="field-note" data-reveal data-reveal-delay="100">
-      Photographs from walks, trips and everyday frames. A running index of things worth looking at
-      twice.
-    </p>
-  </div>
-
-  <div class="field-viewport" data-lenis-prevent>
-    <div class="field-track" data-gallery-track>
-      {
-        items.map((item, index) => (
-          <figure class="field-item" data-reveal data-reveal-delay={index * 60}>
-            <div class="field-media duotone">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                widths={[420, 640, 900]}
-                sizes="(max-width: 900px) 72vw, 30vw"
-                loading="lazy"
-              />
-              <span class="field-number">{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <figcaption class="field-caption">
-              <span class="field-caption-title">{item.caption}</span>
-              <span class="field-caption-meta">{item.location} — {item.year}</span>
-            </figcaption>
-          </figure>
-        ))
-      }
-
-      <div class="field-end" aria-hidden="true">
-        <p class="field-end-title display">Keep<br />looking.</p>
+{
+  items.length > 0 && (
+    <section class="field section" data-gallery aria-labelledby="field-title">
+      <div class="container field-head">
+        <h2 id="field-title" class="field-title" data-reveal>Field notes</h2>
+        <p class="field-note" data-reveal data-reveal-delay="90">
+          Photographs from walks, trips and ordinary frames.
+        </p>
       </div>
-    </div>
-  </div>
 
-  <div class="container field-foot">
-    <span class="field-hint">Drag / scroll sideways</span>
-    <a class="field-link link-line" href="/about">More about me</a>
-  </div>
-</section>
+      <div class="field-viewport" tabindex="0" aria-label="Photography gallery, scroll sideways">
+        <div class="field-track" data-gallery-track>
+          {items.map((item) => (
+            <figure class="field-item" data-reveal>
+              <div class="field-media">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  widths={[420, 640, 900]}
+                  sizes="(max-width: 900px) 72vw, 30vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="field-caption">
+                <span class="field-caption-title">{item.caption}</span>
+                <span class="field-caption-meta">{item.location}, {item.year}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div class="container field-foot">
+        <p class="field-hint">Scroll sideways</p>
+        <a class="text-link" href="/about">About me</a>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .field {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: clamp(1.5rem, 3vh, 2.5rem);
-    height: 100svh;
-    overflow: hidden;
-    border-top: 1px solid var(--line);
-    background:
-      radial-gradient(ellipse 55% 50% at 12% 80%, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 70%),
-      var(--color-ink);
+    display: grid;
+    gap: var(--space-lg);
+    border-top: 1px solid var(--color-line);
+    background: var(--color-ink);
   }
 
   .field-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 2rem;
-    padding-top: clamp(2rem, 5vh, 3rem);
+    gap: var(--space-md) var(--space-xl);
   }
 
   .field-title {
-    margin-top: 0.9rem;
-    font-size: clamp(2.4rem, 5.6vw, 5.2rem);
+    font-size: var(--text-section);
     color: var(--color-bone);
   }
 
   .field-note {
-    max-width: 30ch;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--color-text) 62%, transparent);
-    padding-bottom: 0.4rem;
+    max-width: 36ch;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--color-text);
   }
 
   .field-viewport {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-sm);
+    scrollbar-color: var(--color-graphite) var(--color-ink);
   }
 
   .field-track {
     display: flex;
     align-items: flex-start;
-    gap: clamp(1.2rem, 2.6vw, 2.6rem);
+    gap: var(--space-lg);
     width: max-content;
     padding-inline: var(--gutter);
-    will-change: transform;
   }
 
   .field-item {
     flex: none;
-    width: clamp(200px, 35vh, 380px);
+    width: clamp(220px, 28vw, 360px);
+    scroll-snap-align: start;
   }
 
   .field-media {
     position: relative;
+    overflow: hidden;
     aspect-ratio: 4 / 5;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-slate);
   }
 
-  .field-number {
-    position: absolute;
-    top: 0.9rem;
-    left: 0.9rem;
-    z-index: 2;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    color: var(--color-bone);
-    mix-blend-mode: difference;
+  .field-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .field-caption {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
+    gap: var(--space-2xs) var(--space-md);
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    line-height: 1.45;
   }
 
   .field-caption-title {
     color: var(--color-bone);
-    font-size: 0.84rem;
   }
 
   .field-caption-meta {
-    color: color-mix(in srgb, var(--color-text) 65%, transparent);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-  }
-
-  .field-end {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: clamp(200px, 30vh, 320px);
-    aspect-ratio: 4 / 5;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-  }
-
-  .field-end-title {
-    font-size: clamp(2.4rem, 4.4vw, 4rem);
-    color: var(--color-teal-bright);
-    text-align: center;
-    line-height: 0.9;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .field-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+    gap: var(--space-md);
   }
 
   .field-hint {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
-  .field-link {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--color-text) 78%, transparent);
-  }
-
-  @media (max-width: 899px) {
-    .field {
-      height: auto;
-      padding-block: clamp(4rem, 10vw, 6rem);
-      gap: 2rem;
-    }
-
-    .field-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .field-note {
-      max-width: 42ch;
-    }
-
-    .field-viewport {
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 0.75rem;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .field-track {
-      transform: none !important;
-      gap: 1.1rem;
-    }
-
+  @media (max-width: 720px) {
     .field-item {
-      width: min(72vw, 340px);
-      scroll-snap-align: start;
-    }
-
-    .field-end {
-      width: min(56vw, 260px);
-    }
-
-    .field-hint {
-      display: none;
+      width: min(72vw, 320px);
     }
   }
 </style>

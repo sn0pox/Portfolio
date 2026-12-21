@@ -17,22 +17,21 @@ const filters = [
 
 <BaseLayout
   title="Work"
-  description="Projects by Abhay Vinod — Manus Ad Lunam, Ormyn, IT Club builds, Arduino experiments and more."
+  description="Projects by Abhay Vinod: Manus Ad Lunam, Ormyn, IT Club builds, Arduino experiments and more."
 >
   <header class="page-head">
     <div class="container">
-      <p class="label eyebrow" data-reveal>Work — 2024 / 2026</p>
-      <h1 class="page-title display" data-split>Things I’ve built.</h1>
-      <p class="page-intro" data-reveal data-reveal-delay="140">
-        Robots, Arduino gadgets, desktop apps and small experiments — some solo, some with a
-        partner, all built to learn something.
+      <h1 class="page-title">Projects and experiments.</h1>
+      <p class="page-intro">
+        Robots, Arduino gadgets, desktop apps and small experiments, some solo and some with a
+        partner. Each one taught me something new.
       </p>
     </div>
   </header>
 
-  <section class="index section">
+  <section class="index section" aria-label="Project index">
     <div class="container">
-      <div class="filters" role="group" aria-label="Filter projects by discipline" data-reveal>
+      <div class="filters" role="group" aria-label="Filter projects by discipline">
         {
           filters.map((filter) => (
             <button
@@ -48,106 +47,82 @@ const filters = [
       </div>
 
       <div class="index-grid">
-        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+        {projects.map((project, index) => <ProjectCard project={project} index={index} reveal={false} />)}
       </div>
     </div>
   </section>
 
-  <ContactCta site={site} />
+  <ContactCta
+    site={site}
+    title="Want to talk about a build?"
+    note="If a project here caught your eye, email me and I will send more detail or a demo."
+  />
 </BaseLayout>
 
 <style>
   .page-head {
-    padding-top: calc(var(--nav-h) + clamp(4rem, 12vh, 9rem));
-    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+    padding-top: calc(var(--nav-h) + clamp(var(--space-xl), 5vw, var(--space-3xl)));
+    padding-bottom: clamp(var(--space-lg), 3vw, var(--space-xl));
   }
 
   .page-title {
-    margin-top: 1.2rem;
-    font-size: clamp(3.4rem, 11vw, 11rem);
-    line-height: 0.98;
+    font-size: var(--text-section);
+    line-height: 1;
     color: var(--color-bone);
   }
 
   .page-intro {
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: var(--space-md);
     max-width: 52ch;
-    font-size: var(--step-1);
-    line-height: 1.55;
-    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--color-text);
   }
 
   .index {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--color-line);
   }
 
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    gap: var(--space-xs) var(--space-lg);
+    margin-bottom: clamp(var(--space-lg), 3vw, var(--space-xl));
+    border-bottom: 1px solid var(--color-line);
   }
 
   .filter {
-    padding: 0.55rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    min-height: 44px;
+    padding: var(--space-2xs) 0 var(--space-sm);
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.2;
     transition:
-      background-color 0.4s var(--ease-out),
-      border-color 0.4s var(--ease-out),
-      color 0.4s var(--ease-out);
+      color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
   }
 
   .filter:hover {
-    border-color: var(--color-amber);
     color: var(--color-bone);
   }
 
   .filter.is-active {
-    background: var(--color-amber);
-    border-color: var(--color-amber);
-    color: var(--color-ink);
+    border-bottom-color: var(--color-signal);
+    color: var(--color-bone);
   }
 
   .index-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2.5rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--space-xl), 5vw, var(--space-2xl)) clamp(var(--space-lg), 4vw, var(--space-2xl));
     align-items: start;
   }
 
-  .index-grid > :nth-child(even) {
-    margin-top: clamp(2rem, 6vw, 5rem);
-  }
-
-  @media (max-width: 560px) {
-    .filters {
-      gap: 0.35rem;
-    }
-
-    .filter {
-      padding: 0.5rem 0.72rem;
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-    }
-  }
-
   @media (max-width: 820px) {
-    .page-head {
-      padding-top: calc(var(--nav-h) + 4rem);
-    }
-
     .index-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .index-grid > :nth-child(even) {
-      margin-top: 0;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
